@@ -1,0 +1,337 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { DUELS, type DuelConfig, type DuelResult, type DuelScenarioInput } from "../../lib/duels";
+import { buildOutboundLink } from "../../lib/affiliates";
+import { SITE } from "../../config/site";
+
+export function getStaticPaths() {
+  return DUELS.map((duel) => ({
+    params: { slug: duel.slug },
+    props: { duel },
+  }));
+}
+
+interface Props {
+  duel: DuelConfig;
+}
+
+const { duel } = Astro.props;
+const canonicalPath = `/comparatif/${duel.slug}/`;
+
+// Precompute ALL 12 scenario combinations (2 statuts × 2 mail × 3 CA tiers) deterministically at build time!
+const statuts = ["sasu", "micro"] as const;
+const mails = ["scan", "reexpedition"] as const;
+const cas = ["lt32k", "t3", "gt100k"] as const;
+
+const scenarios: Record<string, DuelResult> = {};
+const providerLinks: Record<string, { href: string; rel: string; isAffiliate: boolean }> = {};
+
+for (const statut of statuts) {
+  for (const mail of mails) {
+    for (const ca of cas) {
+      const key = `${statut}_${mail}_${ca}`;
+      const res = duel.evaluate({ statut, mail, ca } satisfies DuelScenarioInput);
+      scenarios[key] = res;
+      for (const pid of [res.left.providerId, res.right.providerId]) {
+        if (!providerLinks[pid]) {
+          const link = buildOutboundLink(pid, `duel_${duel.slug}`);
+          providerLinks[pid] = { href: link.href, rel: link.rel, isAffiliate: link.isAffiliate };
+        }
+      }
+    }
+  }
+}
+
+const initial = scenarios["sasu_scan_t3"];
+const leftLink = providerLinks[initial.left.providerId];
+const rightLink = providerLinks[initial.right.providerId];
+
+const otherDuels = DUELS.filter((d) => d.slug !== duel.slug);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE.url}/` },
+        { "@type": "ListItem", position: 2, name: "Comparatifs", item: `${SITE.url}/comparatif/` },
+        { "@type": "ListItem", position: 3, name: duel.shortTitle, item: `${SITE.url}${canonicalPath}` },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: duel.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={duel.title}
+  description={duel.metaDescription}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <main
+    id="duel-root"
+    class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-8"
+    data-scenarios={JSON.stringify(scenarios)}
+    data-links={JSON.stringify(providerLinks)}
+    data-slug={duel.slug}
+  >
+    <nav aria-label="Fil d'Ariane" class="text-xs text-slate-500 flex items-center gap-1.5">
+      <a href="/" class="hover:text-slate-950">Accueil</a>
+      <span>/</span>
+      <a href="/comparatif/" class="hover:text-slate-950">Comparatifs</a>
+      <span>/</span>
+      <span class="text-slate-800 font-medium">{duel.shortTitle}</span>
+    </nav>
+
+    <header class="space-y-2.5">
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+        Comparatif interactif · Tarifs HT 2026 &amp; CFE REI 2025
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-tight">
+        {duel.title}
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 max-w-3xl">{duel.subtitle}</p>
+    </header>
+
+    <!-- 3-Axis Interactive Switcher -->
+    <section class="surface-card p-5 space-y-4" aria-label="Personnaliser le comparatif">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            1. Statut juridique
+          </span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-duel-statut="sasu" aria-pressed="true" class="seg-btn cursor-pointer min-h-10 px-2.5 rounded-lg border text-xs font-semibold">
+              Société (SASU/EURL)
+            </button>
+            <button type="button" data-duel-statut="micro" aria-pressed="false" class="seg-btn cursor-pointer min-h-10 px-2.5 rounded-lg border text-xs font-semibold">
+              Micro / EI
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            2. Gestion du courrier
+          </span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-duel-mail="scan" aria-pressed="true" class="seg-btn cursor-pointer min-h-10 px-2.5 rounded-lg border text-xs font-semibold">
+              Scan seul
+            </button>
+            <button type="button" data-duel-mail="reexpedition" aria-pressed="false" class="seg-btn cursor-pointer min-h-10 px-2.5 rounded-lg border text-xs font-semibold">
+              Scan + Réexp.
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            3. Tranche de CA
+          </span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-duel-ca="lt32k" aria-pressed="false" class="seg-btn cursor-pointer min-h-10 px-2 rounded-lg border text-xs font-semibold">
+              &lt; 32,6k €
+            </button>
+            <button type="button" data-duel-ca="t3" aria-pressed="true" class="seg-btn cursor-pointer min-h-10 px-2 rounded-lg border text-xs font-semibold">
+              32,6k–100k
+            </button>
+            <button type="button" data-duel-ca="gt100k" aria-pressed="false" class="seg-btn cursor-pointer min-h-10 px-2 rounded-lg border text-xs font-semibold">
+              &gt; 100k €
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Verdict Banner -->
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 sm:p-5 space-y-1.5" aria-live="polite">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+            Verdict sur votre profil
+          </span>
+          <span id="duel-delta-badge" class="text-xs font-bold text-emerald-900 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-full tabular-nums">
+            Écart : {initial.deltaEurPerYear} €/an
+          </span>
+        </div>
+        <h2 id="duel-verdict-headline" class="text-lg sm:text-xl font-extrabold text-slate-950">
+          {initial.verdictHeadline}
+        </h2>
+        <p id="duel-verdict-reason" class="text-sm text-slate-700 leading-relaxed">
+          {initial.verdictReason}
+        </p>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- LEFT CARD -->
+      <article
+        id="duel-card-left"
+        class:list={[
+          "surface-card p-6 flex flex-col justify-between gap-5 transition-colors",
+          initial.winnerSide === "left" && "border-emerald-500 ring-1 ring-emerald-500/30",
+        ]}
+      >
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="duel-left-name" class="text-xl font-extrabold text-slate-950">{initial.left.name}</h3>
+            <span
+              id="duel-left-badge"
+              class:list={[
+                "text-xs font-bold px-2.5 py-0.5 rounded-full",
+                initial.winnerSide === "left"
+                  ? "bg-emerald-700 text-white"
+                  : "bg-slate-100 text-slate-600",
+              ]}
+            >
+              {initial.winnerSide === "left" ? "Gagnant" : "Alternative"}
+            </span>
+          </div>
+
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
+            <p class="text-xs text-slate-500">Coût annuel estimé (profil sélectionné)</p>
+            <p id="duel-left-annual" class="text-2xl font-extrabold text-slate-950 tabular-nums">
+              {initial.left.annualCostEur} €/an
+            </p>
+            <p id="duel-left-monthly" class="text-xs font-medium text-slate-700 mt-0.5 tabular-nums">
+              {initial.left.monthlyLabel}
+            </p>
+            <p id="duel-left-stat" class="text-xs text-slate-500 mt-1">{initial.left.headlineStat}</p>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Points forts</p>
+            <ul id="duel-left-pros" class="space-y-1 text-slate-700 text-xs sm:text-sm list-disc pl-4">
+              {initial.left.pros.map((p) => <li>{p}</li>)}
+            </ul>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">Points de vigilance</p>
+            <ul id="duel-left-cons" class="space-y-1 text-slate-600 text-xs sm:text-sm list-disc pl-4">
+              {initial.left.cons.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <a
+          id="duel-left-cta"
+          href={leftLink.href}
+          rel={leftLink.rel}
+          target="_blank"
+          data-out-provider={initial.left.providerId}
+          data-out-placement={`duel_${duel.slug}`}
+          class:list={[
+            "inline-flex items-center justify-center min-h-11 px-4 rounded-lg text-sm font-semibold transition-colors",
+            initial.winnerSide === "left"
+              ? "bg-slate-950 text-white hover:bg-slate-800"
+              : "bg-white text-slate-900 border border-slate-300 hover:border-slate-950",
+          ]}
+        >
+          {initial.left.ctaLabel} →
+        </a>
+      </article>
+
+      <!-- RIGHT CARD -->
+      <article
+        id="duel-card-right"
+        class:list={[
+          "surface-card p-6 flex flex-col justify-between gap-5 transition-colors",
+          initial.winnerSide === "right" && "border-emerald-500 ring-1 ring-emerald-500/30",
+        ]}
+      >
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="duel-right-name" class="text-xl font-extrabold text-slate-950">{initial.right.name}</h3>
+            <span
+              id="duel-right-badge"
+              class:list={[
+                "text-xs font-bold px-2.5 py-0.5 rounded-full",
+                initial.winnerSide === "right"
+                  ? "bg-emerald-700 text-white"
+                  : "bg-slate-100 text-slate-600",
+              ]}
+            >
+              {initial.winnerSide === "right" ? "Gagnant" : "Alternative"}
+            </span>
+          </div>
+
+          <div class="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
+            <p class="text-xs text-slate-500">Coût annuel estimé (profil sélectionné)</p>
+            <p id="duel-right-annual" class="text-2xl font-extrabold text-slate-950 tabular-nums">
+              {initial.right.annualCostEur} €/an
+            </p>
+            <p id="duel-right-monthly" class="text-xs font-medium text-slate-700 mt-0.5 tabular-nums">
+              {initial.right.monthlyLabel}
+            </p>
+            <p id="duel-right-stat" class="text-xs text-slate-500 mt-1">{initial.right.headlineStat}</p>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Points forts</p>
+            <ul id="duel-right-pros" class="space-y-1 text-slate-700 text-xs sm:text-sm list-disc pl-4">
+              {initial.right.pros.map((p) => <li>{p}</li>)}
+            </ul>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">Points de vigilance</p>
+            <ul id="duel-right-cons" class="space-y-1 text-slate-600 text-xs sm:text-sm list-disc pl-4">
+              {initial.right.cons.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <a
+          id="duel-right-cta"
+          href={rightLink.href}
+          rel={rightLink.rel}
+          target="_blank"
+          data-out-provider={initial.right.providerId}
+          data-out-placement={`duel_${duel.slug}`}
+          class:list={[
+            "inline-flex items-center justify-center min-h-11 px-4 rounded-lg text-sm font-semibold transition-colors",
+            initial.winnerSide === "right"
+              ? "bg-slate-950 text-white hover:bg-slate-800"
+              : "bg-white text-slate-900 border border-slate-300 hover:border-slate-950",
+          ]}
+        >
+          {initial.right.ctaLabel} →
+        </a>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section class="surface-card p-6 space-y-3">
+      <h2 class="text-lg font-bold text-slate-950">Questions fréquentes sur ce duel</h2>
+      <div class="divide-y divide-slate-200">
+        {
+          duel.faq.map((f, idx) => (
+            <details class="py-3" open={idx === 0}>
+              <summary class="cursor-pointer font-semibold text-sm text-slate-950">{f.q}</summary>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Other Duels -->
+    <section class="space-y-3">
+      <h2 class="text-base font-bold text-slate-950">Autres comparatifs CFE &amp; Domiciliation</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {
+          otherDuels.map((d) => (
+            <a href={`/comparatif/${d.slug}/`} class="surface-card p-4 hover:border-slate-900 transition-colors">
+              <span class="text-sm font-bold text-slate-950 block">{d.shortTitle}</span>
+              <span class="text-xs text-slate-500 mt-1 block line-clamp-2">{d.subtitle}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+  <script is:inline src="/js/duel-switcher.js" defer></script>
+</BaseLayout>

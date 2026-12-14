@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /go/
+Disallow: /api/out
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://barometre-cfe.com/sitemap-index.xml

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../config/site";
+---
+
+<BaseLayout
+  title="Politique de confidentialité (Zéro cookie) — Baromètre CFE"
+  description="Baromètre CFE fonctionne sans aucun cookie publicitaire ni traceur personnel. Mesure d'audience respectueuse via Cloudflare Web Analytics."
+  canonicalPath="/confidentialite/"
+>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-8">
+    <header class="border-b border-slate-200 pb-5 space-y-2">
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">RGPD · Zéro cookie publicitaire</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+        Politique de confidentialité
+      </h1>
+      <p class="text-sm text-slate-600">
+        Baromètre CFE a été conçu dès l'origine selon le principe de minimisation stricte des données : aucune création de compte, aucun cookie publicitaire, aucun stockage d'adresse IP.
+      </p>
+    </header>
+
+    <article class="editorial-prose space-y-5">
+      <section>
+        <h2>1. Zéro cookie &amp; zéro profilage</h2>
+        <p>
+          Le site <strong>{SITE.domain}</strong> ne dépose aucun cookie publicitaire, aucun pixel social et aucun
+          traceur tiers. Les simulations de CFE sont exécutées localement dans votre navigateur.
+        </p>
+        <p>
+          Pour votre confort, la dernière commune et les paramètres de simulation peuvent être mémorisés localement dans
+          le stockage navigateur (<code>localStorage</code>) de votre appareil uniquement : cette information n'est jamais
+          transmise à nos serveurs ni partagée avec un tiers.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Mesure d'audience sans cookie</h2>
+        <p>
+          La fréquentation globale du site est mesurée exclusivement à l'aide de{" "}
+          <strong>Cloudflare Web Analytics</strong> (sans cookie, sans empreinte individuelle et conforme aux
+          recommandations CNIL sur l'exemption de consentement).
+        </p>
+        <p>
+          Lors d'un clic sur un lien sortant vers un prestataire, un signal anonyme (<code>POST /api/out</code>) peut
+          comptabiliser de manière strictement agrégée le nom du prestataire, la page d'origine et le code INSEE
+          sélectionné — sans aucun identifiant personnel, cookie ni adresse IP.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Contact &amp; droits RGPD</h2>
+        <p>
+          Pour toute question relative à la protection de vos données ou pour exercer vos droits (accès, rectification,
+          suppression en cas de correspondance par courriel), vous pouvez écrire à{" "}
+          <a href={`mailto:${SITE.contactEmail}`} class="underline text-emerald-800">{SITE.contactEmail}</a>{" "}
+          (responsable de traitement : {SITE.publisher.legalName}, {SITE.publisher.city}).
+        </p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

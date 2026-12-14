@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../config/site";
+---
+
+<BaseLayout
+  title="Mentions légales — Baromètre CFE"
+  description="Mentions légales et informations éditeur du site Baromètre CFE (barometre-cfe.com)."
+  canonicalPath="/mentions-legales/"
+>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-8">
+    <header class="border-b border-slate-200 pb-5 space-y-2">
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">Mentions légales</h1>
+      <p class="text-sm text-slate-600">
+        Conformément aux articles 6-III et 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN) et à l'article L111-7 du Code de la consommation.
+      </p>
+    </header>
+
+    <article class="editorial-prose space-y-5">
+      <section>
+        <h2>1. Éditeur du site</h2>
+        <ul>
+          <li><strong>Nom :</strong> {SITE.publisher.legalName} ({SITE.publisher.status})</li>
+          <li><strong>SIREN :</strong> <span class="tabular-nums">{SITE.publisher.siren}</span></li>
+          <li><strong>Localisation :</strong> {SITE.publisher.city}</li>
+          <li><strong>TVA :</strong> {SITE.publisher.vatNotice}</li>
+          <li>
+            <strong>Contact :</strong>{" "}
+            <a href={`mailto:${SITE.contactEmail}`} class="underline text-emerald-800">{SITE.contactEmail}</a>
+          </li>
+          <li><strong>Directeur de la publication :</strong> {SITE.publisher.legalName}</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Hébergement</h2>
+        <p>
+          Le site <strong>{SITE.domain}</strong> est hébergé sur l'infrastructure Cloudflare Pages par{" "}
+          <strong>{SITE.host.name}</strong>, {SITE.host.address} ({SITE.host.website}).
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Origine des données publiques &amp; avertissement fiscal</h2>
+        <p>
+          Les taux et bases minimum CFE sont issus des données publiques de la Direction Générale des Finances Publiques
+          (DGFiP — REI 2025) diffusées sous <strong>Licence Ouverte 2.0 (Etalab)</strong>.
+        </p>
+        <p>
+          Les simulations fournies par Baromètre CFE ont une valeur purement informative et pédagogique : elles ne
+          constituent pas un conseil fiscal ou juridique personnalisé. Seul votre avis d'imposition émis par votre
+          Service des Impôts des Entreprises (SIE) sur impots.gouv.fr fait foi.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Transparence des liens commerciaux (Art. L111-7 &amp; DGCCRF)</h2>
+        <p>
+          Baromètre CFE est un comparateur indépendant et gratuit pour les utilisateurs. Certains liens sortants vers des
+          sociétés de domiciliation, plateformes juridiques ou comptes professionnels peuvent être affiliés lorsqu'un
+          partenariat vérifié est activé : ils sont alors systématiquement identifiés par l'attribut{" "}
+          <code>rel="sponsored"</code>. Les liens non affiliés pointent directement vers les sites officiels sans aucune
+          commission. Le classement repose uniquement sur les tarifs publics HT et les règles fiscales objectives.
+        </p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

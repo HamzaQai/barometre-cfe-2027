@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import departements from "../../data/departements.json";
+import { formatEur, formatPct } from "../../lib/cfeEngine";
+
+const sortedDepts = [...departements];
+---
+
+<BaseLayout
+  title="CFE par Département (101 Départements) — Annuaire officiel REI 2025"
+  description="Comparez la CFE moyenne, le taux moyen et les 34 905 communes françaises classées sur les 101 départements métropolitains et d'Outre-mer (source DGFiP REI 2025)."
+  canonicalPath="/departements/"
+>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 space-y-6">
+    <header class="space-y-2">
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+        Annuaire complet · 34 905 communes · REI 2025 DGFiP
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+        CFE par département : les 101 départements français
+      </h1>
+      <p class="text-sm text-slate-600 max-w-3xl">
+        Sélectionnez un département pour accéder à la liste intégrale de ses communes, leurs taux CFE officiels et le simulateur comparatif face à Paris (69 €/an en tranche 3).
+      </p>
+    </header>
+
+    <div class="surface-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <label for="dept-filter" class="sr-only">Filtrer un département</label>
+      <input
+        id="dept-filter"
+        type="search"
+        placeholder="Filtrer par nom ou numéro (ex. Gironde, 33, Rhône, 92...)"
+        class="w-full sm:max-w-md min-h-11 px-3.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
+      />
+      <span id="dept-count" class="text-xs font-semibold text-slate-600 tabular-nums">
+        {sortedDepts.length} départements affichés
+      </span>
+    </div>
+
+    <div id="dept-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      {
+        sortedDepts.map((d) => (
+          <a
+            href={`/departement/${d.code}-${d.slug}/`}
+            data-dept-search={`${d.code} ${d.name} ${d.region}`.toLowerCase()}
+            class="dept-item surface-card p-4 hover:border-slate-900 transition-colors flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-950 text-base">
+                  {d.name} <span class="font-mono text-xs text-slate-500">({d.code})</span>
+                </span>
+                <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full tabular-nums">
+                  Moy. {formatEur(d.avgCfeT3)}
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">
+                {d.region} · <span class="tabular-nums">{d.communesCount.toLocaleString("fr-FR")}</span> communes · Taux moy.{" "}
+                <span class="tabular-nums">{formatPct(d.avgTaux)}</span>
+              </p>
+            </div>
+            {d.maxCfeCommune && (
+              <p class="text-xs text-slate-600 pt-2 border-t border-slate-100">
+                Plus chère T3 : <strong class="text-slate-900">{d.maxCfeCommune.commune}</strong>{" "}
+                (<span class="tabular-nums">{formatEur(d.maxCfeCommune.cfe_t3)}</span>)
+              </p>
+            )}
+          </a>
+        ))
+      }
+    </div>
+  </main>
+  <script is:inline src="/js/table-filter.js" defer></script>
+</BaseLayout>

@@ -1,0 +1,1531 @@
+{
+  "millesime": 2025,
+  "generatedAt": "2026-12-14",
+  "source": "DGFiP — REI 2025 (Licence Ouverte 2.0 Etalab, data.gouv.fr)",
+  "datasetId": "6aa94b9e5ddd8c00a2b4ab15",
+  "reiDatasetId": "6657c57abbefc8869c7c6364",
+  "csvSha256": "d02f5e13fb156d3e4b01e36ebf84a358aea7deea8e77767f304e9b89e73a5dd0",
+  "totalCommunes": 34905,
+  "validCommunes": 34148,
+  "baseNonDiffuseeCount": 664,
+  "aucunTauxCount": 93,
+  "totalDepartments": 101,
+  "totalPopulation": 68333610,
+  "top1000PopulationSharePct": 50.4,
+  "searchIndexGzipBytes": 328339,
+  "parisRef": {
+    "code_insee": "75056",
+    "commune": "Paris",
+    "taux": 16.52,
+    "bases": [
+      416,
+      416,
+      416,
+      2432,
+      2432,
+      2432
+    ],
+    "cfe_t3": 69
+  },
+  "national": {
+    "medianTaux": 25.37,
+    "avgTaux": 25.87,
+    "medianCfeT3": 356,
+    "avgCfeT3": 373,
+    "popWeightedAvgCfeT3": 473,
+    "minCfeT3": 1,
+    "maxCfeT3": 924,
+    "pctAbove300": 68.4,
+    "pctAbove500": 17.1,
+    "pctAbove700": 2.0,
+    "pctCheaperOrEqualParis": 0.53
+  },
+  "top50LargeCitiesByCfeDesc": [
+    {
+      "code_insee": "93066",
+      "commune": "Saint-Denis",
+      "slug": "saint-denis",
+      "dept": "93",
+      "pop": 149077,
+      "taux": 38.44,
+      "base_t3": 2400,
+      "cfe_t3": 923,
+      "diff_paris_t3": 854
+    },
+    {
+      "code_insee": "84007",
+      "commune": "Avignon",
+      "slug": "avignon",
+      "dept": "84",
+      "pop": 92188,
+      "taux": 37.42,
+      "base_t3": 2360,
+      "cfe_t3": 883,
+      "diff_paris_t3": 814
+    },
+    {
+      "code_insee": "94028",
+      "commune": "Créteil",
+      "slug": "creteil",
+      "dept": "94",
+      "pop": 93397,
+      "taux": 35.87,
+      "base_t3": 2424,
+      "cfe_t3": 869,
+      "diff_paris_t3": 800
+    },
+    {
+      "code_insee": "33063",
+      "commune": "Bordeaux",
+      "slug": "bordeaux",
+      "dept": "33",
+      "pop": 267991,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "06088",
+      "commune": "Nice",
+      "slug": "nice",
+      "dept": "06",
+      "pop": 357737,
+      "taux": 28.88,
+      "base_t3": 2417,
+      "cfe_t3": 698,
+      "diff_paris_t3": 629
+    },
+    {
+      "code_insee": "31555",
+      "commune": "Toulouse",
+      "slug": "toulouse",
+      "dept": "31",
+      "pop": 514819,
+      "taux": 36.58,
+      "base_t3": 1906,
+      "cfe_t3": 697,
+      "diff_paris_t3": 628
+    },
+    {
+      "code_insee": "13055",
+      "commune": "Marseille",
+      "slug": "marseille",
+      "dept": "13",
+      "pop": 886040,
+      "taux": 33.03,
+      "base_t3": 2068,
+      "cfe_t3": 683,
+      "diff_paris_t3": 614
+    },
+    {
+      "code_insee": "25056",
+      "commune": "Besançon",
+      "slug": "besancon",
+      "dept": "25",
+      "pop": 118489,
+      "taux": 26.86,
+      "base_t3": 2477,
+      "cfe_t3": 665,
+      "diff_paris_t3": 596
+    },
+    {
+      "code_insee": "93048",
+      "commune": "Montreuil",
+      "slug": "montreuil",
+      "dept": "93",
+      "pop": 111934,
+      "taux": 38.67,
+      "base_t3": 1717,
+      "cfe_t3": 664,
+      "diff_paris_t3": 595
+    },
+    {
+      "code_insee": "67482",
+      "commune": "Strasbourg",
+      "slug": "strasbourg",
+      "dept": "67",
+      "pop": 293771,
+      "taux": 26.83,
+      "base_t3": 2444,
+      "cfe_t3": 656,
+      "diff_paris_t3": 587
+    },
+    {
+      "code_insee": "35238",
+      "commune": "Rennes",
+      "slug": "rennes",
+      "dept": "35",
+      "pop": 230890,
+      "taux": 28.73,
+      "base_t3": 2258,
+      "cfe_t3": 649,
+      "diff_paris_t3": 580
+    },
+    {
+      "code_insee": "69123",
+      "commune": "Lyon",
+      "slug": "lyon",
+      "dept": "69",
+      "pop": 519127,
+      "taux": 30.34,
+      "base_t3": 2123,
+      "cfe_t3": 644,
+      "diff_paris_t3": 575
+    },
+    {
+      "code_insee": "69266",
+      "commune": "Villeurbanne",
+      "slug": "villeurbanne",
+      "dept": "69",
+      "pop": 163684,
+      "taux": 30.34,
+      "base_t3": 2123,
+      "cfe_t3": 644,
+      "diff_paris_t3": 575
+    },
+    {
+      "code_insee": "13001",
+      "commune": "Aix-en-Provence",
+      "slug": "aix-en-provence",
+      "dept": "13",
+      "pop": 149695,
+      "taux": 32.46,
+      "base_t3": 1973,
+      "cfe_t3": 640,
+      "diff_paris_t3": 571
+    },
+    {
+      "code_insee": "30189",
+      "commune": "Nîmes",
+      "slug": "nimes",
+      "dept": "30",
+      "pop": 151839,
+      "taux": 34.3,
+      "base_t3": 1847,
+      "cfe_t3": 634,
+      "diff_paris_t3": 565
+    },
+    {
+      "code_insee": "44109",
+      "commune": "Nantes",
+      "slug": "nantes",
+      "dept": "44",
+      "pop": 327734,
+      "taux": 31.49,
+      "base_t3": 1966,
+      "cfe_t3": 619,
+      "diff_paris_t3": 550
+    },
+    {
+      "code_insee": "68224",
+      "commune": "Mulhouse",
+      "slug": "mulhouse",
+      "dept": "68",
+      "pop": 104978,
+      "taux": 26.67,
+      "base_t3": 2322,
+      "cfe_t3": 619,
+      "diff_paris_t3": 550
+    },
+    {
+      "code_insee": "45234",
+      "commune": "Orléans",
+      "slug": "orleans",
+      "dept": "45",
+      "pop": 116357,
+      "taux": 24.88,
+      "base_t3": 2477,
+      "cfe_t3": 616,
+      "diff_paris_t3": 547
+    },
+    {
+      "code_insee": "97411",
+      "commune": "Saint-Denis",
+      "slug": "saint-denis",
+      "dept": "974",
+      "pop": 155634,
+      "taux": 24.33,
+      "base_t3": 2477,
+      "cfe_t3": 603,
+      "diff_paris_t3": 534
+    },
+    {
+      "code_insee": "92025",
+      "commune": "Colombes",
+      "slug": "colombes",
+      "dept": "92",
+      "pop": 91053,
+      "taux": 25.53,
+      "base_t3": 2346,
+      "cfe_t3": 599,
+      "diff_paris_t3": 530
+    },
+    {
+      "code_insee": "92004",
+      "commune": "Asnières-sur-Seine",
+      "slug": "asnieres-sur-seine",
+      "dept": "92",
+      "pop": 93941,
+      "taux": 25.49,
+      "base_t3": 2346,
+      "cfe_t3": 598,
+      "diff_paris_t3": 529
+    },
+    {
+      "code_insee": "49007",
+      "commune": "Angers",
+      "slug": "angers",
+      "dept": "49",
+      "pop": 159022,
+      "taux": 25.22,
+      "base_t3": 2360,
+      "cfe_t3": 595,
+      "diff_paris_t3": 526
+    },
+    {
+      "code_insee": "83137",
+      "commune": "Toulon",
+      "slug": "toulon",
+      "dept": "83",
+      "pop": 179116,
+      "taux": 35.89,
+      "base_t3": 1649,
+      "cfe_t3": 592,
+      "diff_paris_t3": 523
+    },
+    {
+      "code_insee": "42218",
+      "commune": "Saint-Étienne",
+      "slug": "saint-etienne",
+      "dept": "42",
+      "pop": 173136,
+      "taux": 29.67,
+      "base_t3": 1989,
+      "cfe_t3": 590,
+      "diff_paris_t3": 521
+    },
+    {
+      "code_insee": "29019",
+      "commune": "Brest",
+      "slug": "brest",
+      "dept": "29",
+      "pop": 142346,
+      "taux": 29.96,
+      "base_t3": 1958,
+      "cfe_t3": 587,
+      "diff_paris_t3": 518
+    },
+    {
+      "code_insee": "95018",
+      "commune": "Argenteuil",
+      "slug": "argenteuil",
+      "dept": "95",
+      "pop": 106130,
+      "taux": 26.1,
+      "base_t3": 2198,
+      "cfe_t3": 574,
+      "diff_paris_t3": 505
+    },
+    {
+      "code_insee": "97415",
+      "commune": "Saint-Paul",
+      "slug": "saint-paul",
+      "dept": "974",
+      "pop": 108088,
+      "taux": 25.0,
+      "base_t3": 2296,
+      "cfe_t3": 574,
+      "diff_paris_t3": 505
+    },
+    {
+      "code_insee": "37261",
+      "commune": "Tours",
+      "slug": "tours",
+      "dept": "37",
+      "pop": 139259,
+      "taux": 23.37,
+      "base_t3": 2417,
+      "cfe_t3": 565,
+      "diff_paris_t3": 496
+    },
+    {
+      "code_insee": "80021",
+      "commune": "Amiens",
+      "slug": "amiens",
+      "dept": "80",
+      "pop": 136449,
+      "taux": 25.83,
+      "base_t3": 2137,
+      "cfe_t3": 552,
+      "diff_paris_t3": 483
+    },
+    {
+      "code_insee": "59350",
+      "commune": "Lille",
+      "slug": "lille",
+      "dept": "59",
+      "pop": 238246,
+      "taux": 33.61,
+      "base_t3": 1626,
+      "cfe_t3": 546,
+      "diff_paris_t3": 477
+    },
+    {
+      "code_insee": "59599",
+      "commune": "Tourcoing",
+      "slug": "tourcoing",
+      "dept": "59",
+      "pop": 98772,
+      "taux": 33.61,
+      "base_t3": 1626,
+      "cfe_t3": 546,
+      "diff_paris_t3": 477
+    },
+    {
+      "code_insee": "59512",
+      "commune": "Roubaix",
+      "slug": "roubaix",
+      "dept": "59",
+      "pop": 98286,
+      "taux": 33.61,
+      "base_t3": 1626,
+      "cfe_t3": 546,
+      "diff_paris_t3": 477
+    },
+    {
+      "code_insee": "76540",
+      "commune": "Rouen",
+      "slug": "rouen",
+      "dept": "76",
+      "pop": 117662,
+      "taux": 26.5,
+      "base_t3": 1968,
+      "cfe_t3": 522,
+      "diff_paris_t3": 453
+    },
+    {
+      "code_insee": "92050",
+      "commune": "Nanterre",
+      "slug": "nanterre",
+      "dept": "92",
+      "pop": 97783,
+      "taux": 22.01,
+      "base_t3": 2281,
+      "cfe_t3": 502,
+      "diff_paris_t3": 433
+    },
+    {
+      "code_insee": "72181",
+      "commune": "Le Mans",
+      "slug": "le-mans",
+      "dept": "72",
+      "pop": 146249,
+      "taux": 27.64,
+      "base_t3": 1799,
+      "cfe_t3": 497,
+      "diff_paris_t3": 428
+    },
+    {
+      "code_insee": "51454",
+      "commune": "Reims",
+      "slug": "reims",
+      "dept": "51",
+      "pop": 177674,
+      "taux": 25.28,
+      "base_t3": 1956,
+      "cfe_t3": 494,
+      "diff_paris_t3": 425
+    },
+    {
+      "code_insee": "54395",
+      "commune": "Nancy",
+      "slug": "nancy",
+      "dept": "54",
+      "pop": 103671,
+      "taux": 29.65,
+      "base_t3": 1651,
+      "cfe_t3": 490,
+      "diff_paris_t3": 421
+    },
+    {
+      "code_insee": "63113",
+      "commune": "Clermont-Ferrand",
+      "slug": "clermont-ferrand",
+      "dept": "63",
+      "pop": 146351,
+      "taux": 27.16,
+      "base_t3": 1717,
+      "cfe_t3": 466,
+      "diff_paris_t3": 397
+    },
+    {
+      "code_insee": "34172",
+      "commune": "Montpellier",
+      "slug": "montpellier",
+      "dept": "34",
+      "pop": 310240,
+      "taux": 36.58,
+      "base_t3": 1266,
+      "cfe_t3": 463,
+      "diff_paris_t3": 394
+    },
+    {
+      "code_insee": "38185",
+      "commune": "Grenoble",
+      "slug": "grenoble",
+      "dept": "38",
+      "pop": 156140,
+      "taux": 34.63,
+      "base_t3": 1323,
+      "cfe_t3": 458,
+      "diff_paris_t3": 389
+    },
+    {
+      "code_insee": "94081",
+      "commune": "Vitry-sur-Seine",
+      "slug": "vitry-sur-seine",
+      "dept": "94",
+      "pop": 93963,
+      "taux": 35.23,
+      "base_t3": 1208,
+      "cfe_t3": 426,
+      "diff_paris_t3": 357
+    },
+    {
+      "code_insee": "87085",
+      "commune": "Limoges",
+      "slug": "limoges",
+      "dept": "87",
+      "pop": 129937,
+      "taux": 26.4,
+      "base_t3": 1608,
+      "cfe_t3": 425,
+      "diff_paris_t3": 356
+    },
+    {
+      "code_insee": "92012",
+      "commune": "Boulogne-Billancourt",
+      "slug": "boulogne-billancourt",
+      "dept": "92",
+      "pop": 119019,
+      "taux": 20.87,
+      "base_t3": 2020,
+      "cfe_t3": 422,
+      "diff_paris_t3": 353
+    },
+    {
+      "code_insee": "14118",
+      "commune": "Caen",
+      "slug": "caen",
+      "dept": "14",
+      "pop": 109400,
+      "taux": 25.71,
+      "base_t3": 1628,
+      "cfe_t3": 419,
+      "diff_paris_t3": 350
+    },
+    {
+      "code_insee": "74010",
+      "commune": "Annecy",
+      "slug": "annecy",
+      "dept": "74",
+      "pop": 132117,
+      "taux": 24.02,
+      "base_t3": 1716,
+      "cfe_t3": 412,
+      "diff_paris_t3": 343
+    },
+    {
+      "code_insee": "66136",
+      "commune": "Perpignan",
+      "slug": "perpignan",
+      "dept": "66",
+      "pop": 121616,
+      "taux": 34.59,
+      "base_t3": 1157,
+      "cfe_t3": 400,
+      "diff_paris_t3": 331
+    },
+    {
+      "code_insee": "57463",
+      "commune": "Metz",
+      "slug": "metz",
+      "dept": "57",
+      "pop": 122572,
+      "taux": 25.94,
+      "base_t3": 1404,
+      "cfe_t3": 364,
+      "diff_paris_t3": 295
+    },
+    {
+      "code_insee": "76351",
+      "commune": "Le Havre",
+      "slug": "le-havre",
+      "dept": "76",
+      "pop": 166687,
+      "taux": 27.41,
+      "base_t3": 1300,
+      "cfe_t3": 356,
+      "diff_paris_t3": 287
+    },
+    {
+      "code_insee": "21231",
+      "commune": "Dijon",
+      "slug": "dijon",
+      "dept": "21",
+      "pop": 161830,
+      "taux": 27.04,
+      "base_t3": 539,
+      "cfe_t3": 146,
+      "diff_paris_t3": 77
+    },
+    {
+      "code_insee": "75056",
+      "commune": "Paris",
+      "slug": "paris",
+      "dept": "75",
+      "pop": 2103778,
+      "taux": 16.52,
+      "base_t3": 416,
+      "cfe_t3": 69,
+      "diff_paris_t3": 0
+    }
+  ],
+  "top50LargeCitiesByCfeAsc": [
+    {
+      "code_insee": "75056",
+      "commune": "Paris",
+      "slug": "paris",
+      "dept": "75",
+      "pop": 2103778,
+      "taux": 16.52,
+      "base_t3": 416,
+      "cfe_t3": 69,
+      "diff_paris_t3": 0
+    },
+    {
+      "code_insee": "21231",
+      "commune": "Dijon",
+      "slug": "dijon",
+      "dept": "21",
+      "pop": 161830,
+      "taux": 27.04,
+      "base_t3": 539,
+      "cfe_t3": 146,
+      "diff_paris_t3": 77
+    },
+    {
+      "code_insee": "76351",
+      "commune": "Le Havre",
+      "slug": "le-havre",
+      "dept": "76",
+      "pop": 166687,
+      "taux": 27.41,
+      "base_t3": 1300,
+      "cfe_t3": 356,
+      "diff_paris_t3": 287
+    },
+    {
+      "code_insee": "57463",
+      "commune": "Metz",
+      "slug": "metz",
+      "dept": "57",
+      "pop": 122572,
+      "taux": 25.94,
+      "base_t3": 1404,
+      "cfe_t3": 364,
+      "diff_paris_t3": 295
+    },
+    {
+      "code_insee": "66136",
+      "commune": "Perpignan",
+      "slug": "perpignan",
+      "dept": "66",
+      "pop": 121616,
+      "taux": 34.59,
+      "base_t3": 1157,
+      "cfe_t3": 400,
+      "diff_paris_t3": 331
+    },
+    {
+      "code_insee": "74010",
+      "commune": "Annecy",
+      "slug": "annecy",
+      "dept": "74",
+      "pop": 132117,
+      "taux": 24.02,
+      "base_t3": 1716,
+      "cfe_t3": 412,
+      "diff_paris_t3": 343
+    },
+    {
+      "code_insee": "14118",
+      "commune": "Caen",
+      "slug": "caen",
+      "dept": "14",
+      "pop": 109400,
+      "taux": 25.71,
+      "base_t3": 1628,
+      "cfe_t3": 419,
+      "diff_paris_t3": 350
+    },
+    {
+      "code_insee": "92012",
+      "commune": "Boulogne-Billancourt",
+      "slug": "boulogne-billancourt",
+      "dept": "92",
+      "pop": 119019,
+      "taux": 20.87,
+      "base_t3": 2020,
+      "cfe_t3": 422,
+      "diff_paris_t3": 353
+    },
+    {
+      "code_insee": "87085",
+      "commune": "Limoges",
+      "slug": "limoges",
+      "dept": "87",
+      "pop": 129937,
+      "taux": 26.4,
+      "base_t3": 1608,
+      "cfe_t3": 425,
+      "diff_paris_t3": 356
+    },
+    {
+      "code_insee": "94081",
+      "commune": "Vitry-sur-Seine",
+      "slug": "vitry-sur-seine",
+      "dept": "94",
+      "pop": 93963,
+      "taux": 35.23,
+      "base_t3": 1208,
+      "cfe_t3": 426,
+      "diff_paris_t3": 357
+    },
+    {
+      "code_insee": "38185",
+      "commune": "Grenoble",
+      "slug": "grenoble",
+      "dept": "38",
+      "pop": 156140,
+      "taux": 34.63,
+      "base_t3": 1323,
+      "cfe_t3": 458,
+      "diff_paris_t3": 389
+    },
+    {
+      "code_insee": "34172",
+      "commune": "Montpellier",
+      "slug": "montpellier",
+      "dept": "34",
+      "pop": 310240,
+      "taux": 36.58,
+      "base_t3": 1266,
+      "cfe_t3": 463,
+      "diff_paris_t3": 394
+    },
+    {
+      "code_insee": "63113",
+      "commune": "Clermont-Ferrand",
+      "slug": "clermont-ferrand",
+      "dept": "63",
+      "pop": 146351,
+      "taux": 27.16,
+      "base_t3": 1717,
+      "cfe_t3": 466,
+      "diff_paris_t3": 397
+    },
+    {
+      "code_insee": "54395",
+      "commune": "Nancy",
+      "slug": "nancy",
+      "dept": "54",
+      "pop": 103671,
+      "taux": 29.65,
+      "base_t3": 1651,
+      "cfe_t3": 490,
+      "diff_paris_t3": 421
+    },
+    {
+      "code_insee": "51454",
+      "commune": "Reims",
+      "slug": "reims",
+      "dept": "51",
+      "pop": 177674,
+      "taux": 25.28,
+      "base_t3": 1956,
+      "cfe_t3": 494,
+      "diff_paris_t3": 425
+    }
+  ],
+  "mostExpensiveCities30k": [
+    {
+      "code_insee": "93001",
+      "commune": "Aubervilliers",
+      "slug": "aubervilliers",
+      "dept": "93",
+      "pop": 88365,
+      "taux": 38.49,
+      "base_t3": 2400,
+      "cfe_t3": 924,
+      "diff_paris_t3": 855
+    },
+    {
+      "code_insee": "93070",
+      "commune": "Saint-Ouen-sur-Seine",
+      "slug": "saint-ouen-sur-seine",
+      "dept": "93",
+      "pop": 53615,
+      "taux": 38.49,
+      "base_t3": 2400,
+      "cfe_t3": 924,
+      "diff_paris_t3": 855
+    },
+    {
+      "code_insee": "93031",
+      "commune": "Épinay-sur-Seine",
+      "slug": "epinay-sur-seine",
+      "dept": "93",
+      "pop": 52833,
+      "taux": 38.49,
+      "base_t3": 2400,
+      "cfe_t3": 924,
+      "diff_paris_t3": 855
+    },
+    {
+      "code_insee": "93027",
+      "commune": "La Courneuve",
+      "slug": "la-courneuve",
+      "dept": "93",
+      "pop": 47167,
+      "taux": 38.49,
+      "base_t3": 2400,
+      "cfe_t3": 924,
+      "diff_paris_t3": 855
+    },
+    {
+      "code_insee": "93072",
+      "commune": "Stains",
+      "slug": "stains",
+      "dept": "93",
+      "pop": 41388,
+      "taux": 38.49,
+      "base_t3": 2400,
+      "cfe_t3": 924,
+      "diff_paris_t3": 855
+    },
+    {
+      "code_insee": "93066",
+      "commune": "Saint-Denis",
+      "slug": "saint-denis",
+      "dept": "93",
+      "pop": 149077,
+      "taux": 38.44,
+      "base_t3": 2400,
+      "cfe_t3": 923,
+      "diff_paris_t3": 854
+    },
+    {
+      "code_insee": "84007",
+      "commune": "Avignon",
+      "slug": "avignon",
+      "dept": "84",
+      "pop": 92188,
+      "taux": 37.42,
+      "base_t3": 2360,
+      "cfe_t3": 883,
+      "diff_paris_t3": 814
+    },
+    {
+      "code_insee": "94028",
+      "commune": "Créteil",
+      "slug": "creteil",
+      "dept": "94",
+      "pop": 93397,
+      "taux": 35.87,
+      "base_t3": 2424,
+      "cfe_t3": 869,
+      "diff_paris_t3": 800
+    },
+    {
+      "code_insee": "94002",
+      "commune": "Alfortville",
+      "slug": "alfortville",
+      "dept": "94",
+      "pop": 45531,
+      "taux": 35.87,
+      "base_t3": 2424,
+      "cfe_t3": 869,
+      "diff_paris_t3": 800
+    },
+    {
+      "code_insee": "33063",
+      "commune": "Bordeaux",
+      "slug": "bordeaux",
+      "dept": "33",
+      "pop": 267991,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "33281",
+      "commune": "Mérignac",
+      "slug": "merignac",
+      "dept": "33",
+      "pop": 78090,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "33318",
+      "commune": "Pessac",
+      "slug": "pessac",
+      "dept": "33",
+      "pop": 67339,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "33522",
+      "commune": "Talence",
+      "slug": "talence",
+      "dept": "33",
+      "pop": 46338,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "33550",
+      "commune": "Villenave-d'Ornon",
+      "slug": "villenave-d-ornon",
+      "dept": "33",
+      "pop": 42545,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "33449",
+      "commune": "Saint-Médard-en-Jalles",
+      "slug": "saint-medard-en-jalles",
+      "dept": "33",
+      "pop": 32910,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "33039",
+      "commune": "Bègles",
+      "slug": "begles",
+      "dept": "33",
+      "pop": 31831,
+      "taux": 35.06,
+      "base_t3": 2353,
+      "cfe_t3": 825,
+      "diff_paris_t3": 756
+    },
+    {
+      "code_insee": "93046",
+      "commune": "Livry-Gargan",
+      "slug": "livry-gargan",
+      "dept": "93",
+      "pop": 47228,
+      "taux": 33.18,
+      "base_t3": 2349,
+      "cfe_t3": 779,
+      "diff_paris_t3": 710
+    },
+    {
+      "code_insee": "93051",
+      "commune": "Noisy-le-Grand",
+      "slug": "noisy-le-grand",
+      "dept": "93",
+      "pop": 72978,
+      "taux": 32.87,
+      "base_t3": 2352,
+      "cfe_t3": 773,
+      "diff_paris_t3": 704
+    },
+    {
+      "code_insee": "93064",
+      "commune": "Rosny-sous-Bois",
+      "slug": "rosny-sous-bois",
+      "dept": "93",
+      "pop": 47180,
+      "taux": 33.34,
+      "base_t3": 2315,
+      "cfe_t3": 772,
+      "diff_paris_t3": 703
+    },
+    {
+      "code_insee": "93032",
+      "commune": "Gagny",
+      "slug": "gagny",
+      "dept": "93",
+      "pop": 42313,
+      "taux": 32.65,
+      "base_t3": 2353,
+      "cfe_t3": 768,
+      "diff_paris_t3": 699
+    },
+    {
+      "code_insee": "30007",
+      "commune": "Alès",
+      "slug": "ales",
+      "dept": "30",
+      "pop": 46125,
+      "taux": 30.55,
+      "base_t3": 2477,
+      "cfe_t3": 757,
+      "diff_paris_t3": 688
+    },
+    {
+      "code_insee": "90010",
+      "commune": "Belfort",
+      "slug": "belfort",
+      "dept": "90",
+      "pop": 45912,
+      "taux": 30.85,
+      "base_t3": 2446,
+      "cfe_t3": 755,
+      "diff_paris_t3": 686
+    },
+    {
+      "code_insee": "93007",
+      "commune": "Le Blanc-Mesnil",
+      "slug": "le-blanc-mesnil",
+      "dept": "93",
+      "pop": 62376,
+      "taux": 40.27,
+      "base_t3": 1858,
+      "cfe_t3": 748,
+      "diff_paris_t3": 679
+    },
+    {
+      "code_insee": "93050",
+      "commune": "Neuilly-sur-Marne",
+      "slug": "neuilly-sur-marne",
+      "dept": "93",
+      "pop": 39800,
+      "taux": 31.73,
+      "base_t3": 2353,
+      "cfe_t3": 747,
+      "diff_paris_t3": 678
+    },
+    {
+      "code_insee": "97416",
+      "commune": "Saint-Pierre",
+      "slug": "saint-pierre",
+      "dept": "974",
+      "pop": 85038,
+      "taux": 29.03,
+      "base_t3": 2477,
+      "cfe_t3": 719,
+      "diff_paris_t3": 650
+    }
+  ],
+  "cheapestCities30k": [
+    {
+      "code_insee": "97610",
+      "commune": "Koungou",
+      "slug": "koungou",
+      "dept": "976",
+      "pop": 32156,
+      "taux": 10.54,
+      "base_t3": 124,
+      "cfe_t3": 13,
+      "diff_paris_t3": -56
+    },
+    {
+      "code_insee": "97611",
+      "commune": "Mamoudzou",
+      "slug": "mamoudzou",
+      "dept": "976",
+      "pop": 71437,
+      "taux": 18.04,
+      "base_t3": 124,
+      "cfe_t3": 22,
+      "diff_paris_t3": -47
+    },
+    {
+      "code_insee": "77288",
+      "commune": "Melun",
+      "slug": "melun",
+      "dept": "77",
+      "pop": 45995,
+      "taux": 25.12,
+      "base_t3": 247,
+      "cfe_t3": 62,
+      "diff_paris_t3": -7
+    },
+    {
+      "code_insee": "75056",
+      "commune": "Paris",
+      "slug": "paris",
+      "dept": "75",
+      "pop": 2103778,
+      "taux": 16.52,
+      "base_t3": 416,
+      "cfe_t3": 69,
+      "diff_paris_t3": 0
+    },
+    {
+      "code_insee": "05061",
+      "commune": "Gap",
+      "slug": "gap",
+      "dept": "05",
+      "pop": 41293,
+      "taux": 27.59,
+      "base_t3": 372,
+      "cfe_t3": 103,
+      "diff_paris_t3": 34
+    },
+    {
+      "code_insee": "71076",
+      "commune": "Chalon-sur-Saône",
+      "slug": "chalon-sur-saone",
+      "dept": "71",
+      "pop": 45102,
+      "taux": 25.54,
+      "base_t3": 471,
+      "cfe_t3": 120,
+      "diff_paris_t3": 51
+    },
+    {
+      "code_insee": "21231",
+      "commune": "Dijon",
+      "slug": "dijon",
+      "dept": "21",
+      "pop": 161830,
+      "taux": 27.04,
+      "base_t3": 539,
+      "cfe_t3": 146,
+      "diff_paris_t3": 77
+    },
+    {
+      "code_insee": "97311",
+      "commune": "Saint-Laurent-du-Maroni",
+      "slug": "saint-laurent-du-maroni",
+      "dept": "973",
+      "pop": 54429,
+      "taux": 25.96,
+      "base_t3": 921,
+      "cfe_t3": 239,
+      "diff_paris_t3": 170
+    },
+    {
+      "code_insee": "03185",
+      "commune": "Montluçon",
+      "slug": "montlucon",
+      "dept": "03",
+      "pop": 33147,
+      "taux": 31.36,
+      "base_t3": 792,
+      "cfe_t3": 248,
+      "diff_paris_t3": 179
+    },
+    {
+      "code_insee": "41018",
+      "commune": "Blois",
+      "slug": "blois",
+      "dept": "41",
+      "pop": 47219,
+      "taux": 25.46,
+      "base_t3": 1081,
+      "cfe_t3": 275,
+      "diff_paris_t3": 206
+    },
+    {
+      "code_insee": "19031",
+      "commune": "Brive-la-Gaillarde",
+      "slug": "brive-la-gaillarde",
+      "dept": "19",
+      "pop": 47095,
+      "taux": 31.72,
+      "base_t3": 876,
+      "cfe_t3": 278,
+      "diff_paris_t3": 209
+    },
+    {
+      "code_insee": "73008",
+      "commune": "Aix-les-Bains",
+      "slug": "aix-les-bains",
+      "dept": "73",
+      "pop": 32406,
+      "taux": 26.65,
+      "base_t3": 1103,
+      "cfe_t3": 294,
+      "diff_paris_t3": 225
+    },
+    {
+      "code_insee": "95127",
+      "commune": "Cergy",
+      "slug": "cergy",
+      "dept": "95",
+      "pop": 70906,
+      "taux": 23.38,
+      "base_t3": 1296,
+      "cfe_t3": 303,
+      "diff_paris_t3": 234
+    },
+    {
+      "code_insee": "95500",
+      "commune": "Pontoise",
+      "slug": "pontoise",
+      "dept": "95",
+      "pop": 31970,
+      "taux": 23.38,
+      "base_t3": 1296,
+      "cfe_t3": 303,
+      "diff_paris_t3": 234
+    },
+    {
+      "code_insee": "97302",
+      "commune": "Cayenne",
+      "slug": "cayenne",
+      "dept": "973",
+      "pop": 62675,
+      "taux": 26.63,
+      "base_t3": 1179,
+      "cfe_t3": 314,
+      "diff_paris_t3": 245
+    },
+    {
+      "code_insee": "06083",
+      "commune": "Menton",
+      "slug": "menton",
+      "dept": "06",
+      "pop": 30604,
+      "taux": 32.19,
+      "base_t3": 999,
+      "cfe_t3": 322,
+      "diff_paris_t3": 253
+    },
+    {
+      "code_insee": "38544",
+      "commune": "Vienne",
+      "slug": "vienne",
+      "dept": "38",
+      "pop": 31778,
+      "taux": 25.89,
+      "base_t3": 1257,
+      "cfe_t3": 325,
+      "diff_paris_t3": 256
+    },
+    {
+      "code_insee": "35288",
+      "commune": "Saint-Malo",
+      "slug": "saint-malo",
+      "dept": "35",
+      "pop": 47439,
+      "taux": 25.95,
+      "base_t3": 1262,
+      "cfe_t3": 327,
+      "diff_paris_t3": 258
+    },
+    {
+      "code_insee": "13004",
+      "commune": "Arles",
+      "slug": "arles",
+      "dept": "13",
+      "pop": 51811,
+      "taux": 31.11,
+      "base_t3": 1057,
+      "cfe_t3": 329,
+      "diff_paris_t3": 260
+    },
+    {
+      "code_insee": "97409",
+      "commune": "Saint-André",
+      "slug": "saint-andre",
+      "dept": "974",
+      "pop": 58885,
+      "taux": 27.6,
+      "base_t3": 1240,
+      "cfe_t3": 342,
+      "diff_paris_t3": 273
+    },
+    {
+      "code_insee": "97410",
+      "commune": "Saint-Benoît",
+      "slug": "saint-benoit",
+      "dept": "974",
+      "pop": 38604,
+      "taux": 27.6,
+      "base_t3": 1240,
+      "cfe_t3": 342,
+      "diff_paris_t3": 273
+    },
+    {
+      "code_insee": "18033",
+      "commune": "Bourges",
+      "slug": "bourges",
+      "dept": "18",
+      "pop": 64186,
+      "taux": 25.89,
+      "base_t3": 1349,
+      "cfe_t3": 349,
+      "diff_paris_t3": 280
+    },
+    {
+      "code_insee": "73065",
+      "commune": "Chambéry",
+      "slug": "chambery",
+      "dept": "73",
+      "pop": 59964,
+      "taux": 27.7,
+      "base_t3": 1259,
+      "cfe_t3": 349,
+      "diff_paris_t3": 280
+    },
+    {
+      "code_insee": "2A004",
+      "commune": "Ajaccio",
+      "slug": "ajaccio",
+      "dept": "2A",
+      "pop": 76320,
+      "taux": 20.77,
+      "base_t3": 1684,
+      "cfe_t3": 350,
+      "diff_paris_t3": 281
+    },
+    {
+      "code_insee": "88160",
+      "commune": "Épinal",
+      "slug": "epinal",
+      "dept": "88",
+      "pop": 32251,
+      "taux": 25.69,
+      "base_t3": 1365,
+      "cfe_t3": 351,
+      "diff_paris_t3": 282
+    }
+  ],
+  "largeCities50kCount": 131,
+  "mostExpensiveDepts": [
+    {
+      "code": "93",
+      "name": "Seine-Saint-Denis",
+      "slug": "seine-saint-denis",
+      "avgCfeT3": 745,
+      "avgTaux": 35.59
+    },
+    {
+      "code": "46",
+      "name": "Lot",
+      "slug": "lot",
+      "avgCfeT3": 648,
+      "avgTaux": 31.93
+    },
+    {
+      "code": "13",
+      "name": "Bouches-du-Rhône",
+      "slug": "bouches-du-rhone",
+      "avgCfeT3": 627,
+      "avgTaux": 31.18
+    },
+    {
+      "code": "94",
+      "name": "Val-de-Marne",
+      "slug": "val-de-marne",
+      "avgCfeT3": 614,
+      "avgTaux": 33.03
+    },
+    {
+      "code": "91",
+      "name": "Essonne",
+      "slug": "essonne",
+      "avgCfeT3": 583,
+      "avgTaux": 26.52
+    },
+    {
+      "code": "90",
+      "name": "Territoire de Belfort",
+      "slug": "territoire-de-belfort",
+      "avgCfeT3": 560,
+      "avgTaux": 29.68
+    },
+    {
+      "code": "974",
+      "name": "La Réunion",
+      "slug": "la-reunion",
+      "avgCfeT3": 553,
+      "avgTaux": 26.2
+    },
+    {
+      "code": "92",
+      "name": "Hauts-de-Seine",
+      "slug": "hauts-de-seine",
+      "avgCfeT3": 541,
+      "avgTaux": 23.57
+    },
+    {
+      "code": "30",
+      "name": "Gard",
+      "slug": "gard",
+      "avgCfeT3": 524,
+      "avgTaux": 30.38
+    },
+    {
+      "code": "31",
+      "name": "Haute-Garonne",
+      "slug": "haute-garonne",
+      "avgCfeT3": 520,
+      "avgTaux": 34.27
+    },
+    {
+      "code": "69",
+      "name": "Rhône",
+      "slug": "rhone",
+      "avgCfeT3": 507,
+      "avgTaux": 25.76
+    },
+    {
+      "code": "34",
+      "name": "Hérault",
+      "slug": "herault",
+      "avgCfeT3": 499,
+      "avgTaux": 33.64
+    },
+    {
+      "code": "83",
+      "name": "Var",
+      "slug": "var",
+      "avgCfeT3": 499,
+      "avgTaux": 29.7
+    },
+    {
+      "code": "95",
+      "name": "Val-d'Oise",
+      "slug": "val-d-oise",
+      "avgCfeT3": 497,
+      "avgTaux": 23.63
+    },
+    {
+      "code": "84",
+      "name": "Vaucluse",
+      "slug": "vaucluse",
+      "avgCfeT3": 489,
+      "avgTaux": 33.77
+    }
+  ],
+  "cheapestDepts": [
+    {
+      "code": "75",
+      "name": "Paris",
+      "slug": "paris",
+      "avgCfeT3": 69,
+      "avgTaux": 16.52
+    },
+    {
+      "code": "976",
+      "name": "Mayotte",
+      "slug": "mayotte",
+      "avgCfeT3": 93,
+      "avgTaux": 22.17
+    },
+    {
+      "code": "2B",
+      "name": "Haute-Corse",
+      "slug": "haute-corse",
+      "avgCfeT3": 163,
+      "avgTaux": 18.93
+    },
+    {
+      "code": "48",
+      "name": "Lozère",
+      "slug": "lozere",
+      "avgCfeT3": 192,
+      "avgTaux": 27.0
+    },
+    {
+      "code": "2A",
+      "name": "Corse-du-Sud",
+      "slug": "corse-du-sud",
+      "avgCfeT3": 207,
+      "avgTaux": 17.99
+    },
+    {
+      "code": "55",
+      "name": "Meuse",
+      "slug": "meuse",
+      "avgCfeT3": 223,
+      "avgTaux": 20.81
+    },
+    {
+      "code": "05",
+      "name": "Hautes-Alpes",
+      "slug": "hautes-alpes",
+      "avgCfeT3": 250,
+      "avgTaux": 27.56
+    },
+    {
+      "code": "36",
+      "name": "Indre",
+      "slug": "indre",
+      "avgCfeT3": 254,
+      "avgTaux": 24.42
+    },
+    {
+      "code": "19",
+      "name": "Corrèze",
+      "slug": "correze",
+      "avgCfeT3": 256,
+      "avgTaux": 30.99
+    },
+    {
+      "code": "61",
+      "name": "Orne",
+      "slug": "orne",
+      "avgCfeT3": 262,
+      "avgTaux": 20.13
+    },
+    {
+      "code": "88",
+      "name": "Vosges",
+      "slug": "vosges",
+      "avgCfeT3": 268,
+      "avgTaux": 24.17
+    },
+    {
+      "code": "12",
+      "name": "Aveyron",
+      "slug": "aveyron",
+      "avgCfeT3": 275,
+      "avgTaux": 30.02
+    },
+    {
+      "code": "76",
+      "name": "Seine-Maritime",
+      "slug": "seine-maritime",
+      "avgCfeT3": 283,
+      "avgTaux": 21.93
+    },
+    {
+      "code": "04",
+      "name": "Alpes-de-Haute-Provence",
+      "slug": "alpes-de-haute-provence",
+      "avgCfeT3": 288,
+      "avgTaux": 31.33
+    },
+    {
+      "code": "16",
+      "name": "Charente",
+      "slug": "charente",
+      "avgCfeT3": 290,
+      "avgTaux": 24.5
+    }
+  ]
+}

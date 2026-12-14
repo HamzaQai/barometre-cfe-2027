@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import nationalStats from "../data/national-stats.json";
+import { SITE } from "../config/site";
+---
+
+<BaseLayout
+  title="Méthodologie, Sources DGFiP REI 2025 & Transparence L111-7 — Baromètre CFE"
+  description="Comment Baromètre CFE calcule votre cotisation minimum CFE depuis le fichier officiel DGFiP REI 2025 (34 905 communes), applique la doctrine BOFiP et classe les offres de domiciliation."
+  canonicalPath="/methodologie/"
+>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-8">
+    <header class="space-y-2.5 border-b border-slate-200 pb-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+        Transparence · Art. L111-7 Code de la consommation
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+        Méthodologie de calcul &amp; sources officielles
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600">
+        Chaque chiffre affiché sur Baromètre CFE est reproductible, traçable jusqu'aux fichiers publics de la Direction Générale des Finances Publiques (DGFiP) et audité par tests automatisés.
+      </p>
+    </header>
+
+    <article class="editorial-prose space-y-6">
+      <section>
+        <h2>1. Source Open Data officielle : DGFiP REI 2025</h2>
+        <p>
+          Les taux et bases minimum CFE des{" "}
+          <strong class="tabular-nums">{nationalStats.totalCommunes.toLocaleString("fr-FR")}</strong> communes
+          françaises proviennent exclusivement du fichier normalisé du{" "}
+          <strong>Recensement des Éléments d'Imposition (REI 2025)</strong> publié sous Licence Ouverte 2.0 (Etalab)
+          sur data.gouv.fr (jeu de données{" "}
+          <a href={SITE.dataSource.datasetUrl} target="_blank" rel="noopener noreferrer" class="underline text-emerald-800">
+            6aa94b9e5ddd8c00a2b4ab15
+          </a>
+          , issu du REI DGFiP{" "}
+          <a href={SITE.dataSource.reiOfficialUrl} target="_blank" rel="noopener noreferrer" class="underline text-emerald-800">
+            6657c57abbefc8869c7c6364
+          </a>
+          ).
+        </p>
+        <ul>
+          <li>
+            <strong>{nationalStats.validCommunes.toLocaleString("fr-FR")} communes</strong> disposent d'un taux global
+            et des 6 tranches de bases minimum complets.
+          </li>
+          <li>
+            <strong>{nationalStats.baseNonDiffuseeCount} communes</strong> ont un statut{" "}
+            <code>base_non_diffusee</code> au REI 2025 (communes nouvelles ou délibérations spécifiques) : nous n'inventons
+            jamais de base fictive et invitons à vérifier l'avis sur impots.gouv.fr.
+          </li>
+          <li>
+            <strong>{nationalStats.aucunTauxCount} communes</strong> n'ont aucun taux diffusé au fichier REI 2025.
+          </li>
+          <li>
+            Empreinte SHA-256 du fichier source validé :{" "}
+            <code class="text-xs break-all">{nationalStats.csvSha256}</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Formules légales appliquées (Art. 1647 D &amp; 1478 CGI)</h2>
+        <ul>
+          <li>
+            <strong>Cotisation minimum hors frais :</strong> <code>Base minimum communale (tranche CA N-2) × Taux global hors zone d'activité (%)</code>.
+          </li>
+          <li>
+            <strong>Frais de gestion DGFiP :</strong> environ 1 % (Art. 1641 CGI), mentionnés de façon transparente. Les éventuelles taxes pour frais de chambre consulaire (CMA/CCI) varient selon la nature d'activité et les exonérations en vigueur.
+          </li>
+          <li>
+            <strong>Année 1 (création — Art. 1478 II CGI) :</strong> exonération totale (0 €) jusqu'au 31 décembre de l'année civile de création.
+          </li>
+          <li>
+            <strong>Année 2 :</strong> réduction légale de 50 % sur la base minimum communale.
+          </li>
+          <li>
+            <strong>Exonération petits CA (Art. 1647 D CGI) :</strong> 0 € de CFE si le chiffre d'affaires de la période de référence (N-2) est inférieur ou égal à 5 000 €.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Doctrine fiscale BOFiP sur la domiciliation (Art. 1473 CGI)</h2>
+        <p>
+          Contrairement aux simulateurs promotionnels qui promettent une économie de CFE à tout le monde sans nuance,
+          Baromètre CFE applique strictement la distinction entre personne morale et personne physique :
+        </p>
+        <ul>
+          <li>
+            <strong>Société (SASU, EURL, SAS, SARL, SCI) sans autre local physique :</strong> le siège social chez un
+            domiciliataire agréé Préfecture de Paris rattache légalement la cotisation minimum à Paris (69 €/an jusqu'à
+            100 000 € de CA) et retire votre adresse personnelle de Pappers / Societe.com. Les frais HT de domiciliation
+            constituent une charge déductible de l'impôt sur les sociétés.
+          </li>
+          <li>
+            <strong>Micro-entreprise / Entreprise Individuelle (EI) :</strong> en vertu du{" "}
+            <code>BOI-IF-CFE-20-20-40-10</code>, une activité sédentaire exercée exclusivement depuis le domicile reste
+            rattachée fiscalement à la commune de résidence. Pour protéger votre adresse gratuitement sur Sirene/Pappers,
+            nous renvoyons vers le portail officiel{" "}
+            <a href={SITE.dataSource.inseeNonDiffusionUrl} target="_blank" rel="noopener noreferrer" class="underline text-emerald-800">
+              statut-diffusion-siret.insee.fr
+            </a>
+            .
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Critères de classement et indépendance (DGCCRF / Art. L111-7)</h2>
+        <p>
+          Les offres de domiciliation parisiennes (Les Tricolores, SeDomicilier, LegalPlace Domiciliation, Kandbaz) sont
+          classées <strong>exclusivement par coût annuel total HT croissant</strong> pour le statut et l'option courrier
+          (scan seul ou scan + réexpédition) choisis par l'utilisateur.
+        </p>
+        <p>
+          Lorsqu'un lien partenaire affilié est actif, il est explicitement signalé par l'attribut{" "}
+          <code>rel="sponsored"</code> et redirigé via <code>/go/[partenaire]</code>. L'existence ou le montant d'une
+          rémunération partenaire n'influence jamais l'ordre de classement ni les calculs fiscaux.
+        </p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

@@ -1,0 +1,58 @@
+import affiliatesConfig from "../../config/affiliates.json";
+import { sanitizePlacement } from "../go/[provider].js";
+
+const SAFE_INSEE_RE = /^(?:[0-9]{5}|2[AB][0-9]{3})$/i;
+
+export async function onRequestPost(context) {
+  let payload = null;
+  try {
+    const contentType = context.request.headers.get("content-type") || "";
+    if (contentType.includes("application/json") || contentType.includes("text/plain")) {
+      const text = await context.request.text();
+      if (text && text.length <= 1024) {
+        payload = JSON.parse(text);
+      }
+    }
+  } catch {
+    return new Response("Bad Request", {
+      status: 400,
+      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+    });
+  }
+
+  const provider = String(payload?.provider || "").toLowerCase().trim();
+  if (!provider || !Object.hasOwn(affiliatesConfig.providers, provider)) {
+    return new Response("Unknown provider", {
+      status: 404,
+      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+    });
+  }
+
+  const placement = sanitizePlacement(payload?.placement);
+  const rawInsee = String(payload?.insee || "").toUpperCase().trim();
+  const insee = SAFE_INSEE_RE.test(rawInsee) ? rawInsee : "none";
+
+  // Zero cookie, zero IP, zero PII — aggregate anonymous counter only if Workers Analytics Engine is bound
+  if (context.env?.CLICK_METRICS?.writeDataPoint) {
+    context.env.CLICK_METRICS.writeDataPoint({
+      blobs: [provider, placement, insee],
+      doubles: [1],
+      indexes: [provider],
+    });
+  }
+
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
+  });
+}
+
+export async function onRequestGet() {
+  return new Response("Method Not Allowed", {
+    status: 405,
+    headers: { Allow: "POST", "Cache-Control": "no-store" },
+  });
+}

@@ -1,0 +1,1091 @@
+---
+import {
+  CA_BRACKETS,
+  evaluateSimulation,
+  formatEur,
+  formatEurExact,
+  formatPct,
+  type CommuneRecord,
+} from "../lib/cfeEngine";
+import { buildOutboundLink } from "../lib/affiliates";
+import { SITE } from "../config/site";
+
+export interface Props {
+  initialCommune: CommuneRecord;
+  compact?: boolean;
+  placement?: string;
+}
+
+const { initialCommune, compact = false, placement = "simulator_home" } = Astro.props;
+const initialVerdict = evaluateSimulation(initialCommune);
+
+const quickPills = [
+  { insee: "33063", label: "Bordeaux", dept: "33" },
+  { insee: "31555", label: "Toulouse", dept: "31" },
+  { insee: "13055", label: "Marseille", dept: "13" },
+  { insee: "69123", label: "Lyon", dept: "69" },
+  { insee: "44109", label: "Nantes", dept: "44" },
+];
+
+// Build client outbound config map so client JS always respects affiliates.json accurately
+const outboundMap = {
+  "les-tricolores": buildOutboundLink("les-tricolores", placement, initialCommune.code_insee),
+  sedomicilier: buildOutboundLink("sedomicilier", placement, initialCommune.code_insee),
+  "legalplace-domiciliation": buildOutboundLink("legalplace-domiciliation", placement, initialCommune.code_insee),
+  kandbaz: buildOutboundLink("kandbaz", placement, initialCommune.code_insee),
+  legalplace: buildOutboundLink("legalplace", `${placement}_legal`, initialCommune.code_insee),
+  legalstart: buildOutboundLink("legalstart", `${placement}_legal`, initialCommune.code_insee),
+  keobiz: buildOutboundLink("keobiz", `${placement}_legal`, initialCommune.code_insee),
+  qonto: buildOutboundLink("qonto", `${placement}_bank`, initialCommune.code_insee),
+};
+
+const initialLocalCfe = initialVerdict.communeCfe.cfeHorsFrais ?? 0;
+const initialParisCfe = initialVerdict.parisCfe.cfeHorsFrais ?? 69;
+const barMax = Math.max(initialLocalCfe, initialParisCfe, 100);
+const localPctWidth = Math.max(8, Math.round((initialLocalCfe / barMax) * 100));
+const parisPctWidth = Math.max(8, Math.round((initialParisCfe / barMax) * 100));
+---
+
+<section
+  id="cfe-simulator"
+  class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"
+  data-initial-commune={JSON.stringify(initialCommune)}
+  data-outbound={JSON.stringify(outboundMap)}
+  data-placement={placement}
+  data-compact={compact ? "1" : "0"}
+>
+  <!-- LEFT COLUMN: Niveau 1 (3 contrôles uniquement) + Niveau 2 (<details> fermé) -->
+  <div class="lg:col-span-5 surface-card p-4 sm:p-5 space-y-3.5">
+    <!-- Control 1: Commune / Code postal autocomplete -->
+    <div class="space-y-1.5 relative">
+      <div class="flex items-center justify-between gap-2">
+        <label for="sim-commune-input" class="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          1. Votre commune ou code postal
+        </label>
+        <span id="sim-insee-badge" class="font-mono text-[11px] text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+          INSEE {initialCommune.code_insee}
+        </span>
+      </div>
+
+      <div class="relative">
+        <input
+          id="sim-commune-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="sim-ac-list"
+          aria-autocomplete="list"
+          placeholder="Ex. Bordeaux, 33000, Lyon, 92800..."
+          value={`${initialCommune.commune} (${initialCommune.cps[0] ?? initialCommune.dept})`}
+          class="w-full min-h-11 px-3.5 pr-9 rounded-lg border border-slate-300 bg-white text-slate-950 text-sm font-medium focus:border-slate-900"
+        />
+        <button
+          id="sim-commune-clear"
+          type="button"
+          aria-label="Effacer la recherche"
+          class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md text-slate-400 hover:text-slate-800 hover:bg-slate-100 inline-flex items-center justify-center"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <ul
+          id="sim-ac-list"
+          role="listbox"
+          class="ac-list hidden absolute left-0 right-0 top-full mt-1 z-40 bg-white border border-slate-200 rounded-xl max-h-64 overflow-y-auto divide-y divide-slate-100"
+        ></ul>
+      </div>
+
+      <!-- 5 Quick Pills -->
+      <div class="flex flex-wrap gap-1.5 pt-1" role="group" aria-label="Villes populaires">
+        {
+          quickPills.map((pill) => (
+            <button
+              type="button"
+              data-quick-insee={pill.insee}
+              data-quick-dept={pill.dept}
+              class:list={[
+                "quick-pill cursor-pointer px-2.5 py-1 min-h-8 rounded-full text-xs font-medium border transition-colors",
+                initialCommune.code_insee === pill.insee
+                  ? "bg-slate-900 text-white border-slate-900"
+                  : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 hover:text-slate-950",
+              ]}
+            >
+              {pill.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Control 2: Tranche de CA annuel (N-2) -->
+    <div class="space-y-1.5">
+      <label for="sim-ca-select" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+        2. Chiffre d'affaires annuel (N-2)
+      </label>
+      <select
+        id="sim-ca-select"
+        class="w-full min-h-11 px-3 rounded-lg border border-slate-300 bg-white text-slate-950 text-sm font-medium focus:border-slate-900"
+      >
+        {
+          CA_BRACKETS.map((b) => (
+            <option value={b.id} selected={b.id === "t3"}>
+              {b.label}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+
+    <!-- Control 3: Statut juridique -->
+    <div class="space-y-1.5">
+      <span class="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+        3. Statut juridique
+      </span>
+      <div class="grid grid-cols-2 gap-2" role="group" aria-label="Statut juridique">
+        <button
+          type="button"
+          id="sim-statut-sasu"
+          data-statut="sasu"
+          aria-pressed="true"
+          class="seg-btn cursor-pointer min-h-11 px-3 py-2 rounded-lg border text-xs sm:text-sm font-semibold text-center leading-tight"
+        >
+          Société <span class="block font-normal text-[11px] opacity-80">SASU · EURL · SCI</span>
+        </button>
+        <button
+          type="button"
+          id="sim-statut-micro"
+          data-statut="micro"
+          aria-pressed="false"
+          class="seg-btn cursor-pointer min-h-11 px-3 py-2 rounded-lg border text-xs sm:text-sm font-semibold text-center leading-tight"
+        >
+          Micro-entreprise <span class="block font-normal text-[11px] opacity-80">EI · Auto-entrepreneur</span>
+        </button>
+      </div>
+
+      <!-- Contextual BOFiP toggle shown immediately when Micro/EI is active -->
+      <div id="sim-micro-mode-wrap" class="hidden pt-2 space-y-1.5">
+        <span class="block text-[11px] font-semibold text-amber-900">
+          Mode d'exercice Micro / EI (règle BOFiP CFE)
+        </span>
+        <div class="grid grid-cols-2 gap-2" role="group" aria-label="Mode d'exercice micro-entreprise">
+          <button
+            type="button"
+            data-micro-mode="domicile"
+            aria-pressed="true"
+            class="seg-btn cursor-pointer min-h-10 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold leading-snug"
+          >
+            Sédentaire (au domicile)
+          </button>
+          <button
+            type="button"
+            data-micro-mode="itinerant"
+            aria-pressed="false"
+            class="seg-btn cursor-pointer min-h-10 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold leading-snug"
+          >
+            Hors domicile / Clients
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Niveau 2: Tiroir <details> fermé par défaut -->
+    <details id="sim-refine-drawer" class="pt-2 border-t border-slate-200 group">
+      <summary class="cursor-pointer list-none flex items-center justify-between min-h-10 text-sm font-semibold text-slate-800 hover:text-slate-950">
+        <span class="inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-slate-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 6h12M6 10h8M8 14h4" stroke-linecap="round" />
+          </svg>
+          Affiner ma simulation
+        </span>
+        <svg class="w-4 h-4 text-slate-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </summary>
+
+      <div class="pt-3.5 space-y-3.5 text-sm">
+        <!-- Année d'activité -->
+        <div class="space-y-1">
+          <label for="sim-year-select" class="block text-xs font-semibold text-slate-600">
+            Ancienneté de l'entreprise (Art. 1478 CGI)
+          </label>
+          <select
+            id="sim-year-select"
+            class="w-full min-h-10 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm"
+          >
+            <option value="full" selected>Régime plein (3e année et +)</option>
+            <option value="year2">2e année d'activité (-50 % sur la base)</option>
+            <option value="year1">1re année de création (Exonération 0 €)</option>
+          </select>
+        </div>
+
+        <!-- Option courrier -->
+        <div class="space-y-1">
+          <span class="block text-xs font-semibold text-slate-600">Option de gestion du courrier</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              data-mail="scan"
+              aria-pressed="true"
+              class="seg-btn cursor-pointer min-h-10 px-2.5 rounded-lg border text-xs font-semibold"
+            >
+              Scan seul (PDF)
+            </button>
+            <button
+              type="button"
+              data-mail="reexpedition"
+              aria-pressed="false"
+              class="seg-btn cursor-pointer min-h-10 px-2.5 rounded-lg border text-xs font-semibold"
+            >
+              Scan + Réexpédition
+            </button>
+          </div>
+        </div>
+
+        <!-- Share & Copy Markdown -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button
+            type="button"
+            id="sim-copy-md"
+            class="cursor-pointer flex-1 min-h-10 px-3 rounded-lg border border-slate-300 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800"
+          >
+            Copier bilan Markdown
+          </button>
+          <button
+            type="button"
+            id="sim-copy-url"
+            class="cursor-pointer flex-1 min-h-10 px-3 rounded-lg border border-slate-300 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800"
+          >
+            Partager ce lien
+          </button>
+        </div>
+        <p id="sim-copy-feedback" class="text-xs text-emerald-700 font-medium min-h-4" aria-live="polite"></p>
+      </div>
+    </details>
+  </div>
+
+  <!-- RIGHT COLUMN: 1 Carte Verdict Monumentale + Top 3 Offres Paris -->
+  <div class="lg:col-span-7 surface-card p-4 sm:p-5 space-y-3.5">
+    <!-- Top Verdict Strip -->
+    <div id="sim-verdict-banner" class="rounded-xl p-3.5 sm:p-4 bg-emerald-50 border border-emerald-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <span id="sim-verdict-eyebrow" class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+          Arbitrage Société (SASU / EURL / SCI) · REI 2025
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-800 bg-white/90 border border-slate-200 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 2l6 2.5v5c0 4.2-2.6 7.3-6 8.5-3.4-1.2-6-4.3-6-8.5v-5L10 2z" stroke-linejoin="round" />
+            <path d="M7.5 10.2l1.8 1.8 3.5-3.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Adresse perso masquée de Pappers / Google
+        </span>
+      </div>
+
+      <!-- Monumental Numbers Row + Instant Additive Equation -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-baseline">
+        <div>
+          <p class="text-[11px] font-medium text-slate-600">Bilan net annuel avant IS (domiciliation déduite)</p>
+          <p id="sim-hero-net" class="text-3xl sm:text-[2.1rem] font-extrabold tracking-tight text-emerald-800 tabular-nums leading-none mt-1">
+            {
+              initialVerdict.bestProvider.netAnnualGain !== null &&
+              initialVerdict.bestProvider.netAnnualGain > 0
+                ? `+${formatEur(initialVerdict.bestProvider.netAnnualGain)}/an`
+                : `${initialVerdict.bestProvider.reimbursementPct ?? 0} % financé`
+            }
+          </p>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-[11px] font-medium text-slate-600">Économie CFE brute annuelle</p>
+          <p id="sim-hero-gross" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 tabular-nums leading-none mt-1">
+            {initialVerdict.grossCfeSavings !== null ? `-${formatEur(initialVerdict.grossCfeSavings)}/an` : "N/D"}
+          </p>
+        </div>
+      </div>
+
+      <!-- Crystal-Clear Additive Equation (Claude Maverick V2 polish) -->
+      <p id="sim-equation" class="mt-2.5 font-mono text-xs font-semibold text-slate-900 bg-white/80 border border-emerald-200/80 rounded-lg px-2.5 py-1.5 tabular-nums">
+        {
+          initialVerdict.grossCfeSavings !== null && initialVerdict.bestProvider.netAnnualGain !== null
+            ? `${formatEur(initialVerdict.grossCfeSavings)} (économie CFE) − ${formatEur(initialVerdict.bestProvider.annualHt)} (${initialVerdict.bestProvider.provider.name} HT) = ${initialVerdict.bestProvider.netAnnualGain >= 0 ? "+" : ""}${formatEur(initialVerdict.bestProvider.netAnnualGain)}/an`
+            : initialVerdict.headline
+        }
+      </p>
+
+      <p id="sim-hero-fees-note" class="text-[11px] text-slate-600 mt-1.5 leading-snug">
+        Effet CFE au 1er janvier suivant · Hors frais uniques de transfert (~250–350 € si société existante) &amp; frais DGFiP 3 % (art. 1641 CGI).
+      </p>
+      <p id="sim-verdict-sub" class="sr-only">{initialVerdict.subheadline}</p>
+    </div>
+
+    <!-- Visual Bar Comparison: Commune vs Paris -->
+    <div class="space-y-2">
+      <div>
+        <div class="flex items-baseline justify-between gap-2 text-xs sm:text-sm mb-1">
+          <span class="font-semibold text-slate-900">
+            CFE à <span id="sim-local-name">{initialCommune.commune}</span>
+            <span id="sim-local-rate" class="font-normal text-[11px] text-slate-500 ml-1 tabular-nums">
+              ({formatPct(initialCommune.taux)} · base {formatEur(initialVerdict.communeCfe.baseMinimumEffective)})
+            </span>
+          </span>
+          <span id="sim-local-cfe" class="font-bold text-slate-950 tabular-nums whitespace-nowrap">
+            {formatEur(initialVerdict.communeCfe.cfeHorsFrais)}/an
+          </span>
+        </div>
+        <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div
+            id="sim-bar-local"
+            class="bar-fill h-full rounded-full bg-slate-900"
+            style={`width: ${localPctWidth}%`}
+          ></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between gap-2 text-xs sm:text-sm mb-1">
+          <span class="font-semibold text-emerald-800">
+            CFE domicilié à Paris (75)
+            <span id="sim-paris-rate" class="font-normal text-[11px] text-slate-500 ml-1 tabular-nums">
+              (16,52 % · base {formatEur(initialVerdict.parisCfe.baseMinimumEffective)})
+            </span>
+          </span>
+          <span id="sim-paris-cfe" class="font-bold text-emerald-800 tabular-nums whitespace-nowrap">
+            {formatEur(initialVerdict.parisCfe.cfeHorsFrais)}/an
+          </span>
+        </div>
+        <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div
+            id="sim-bar-paris"
+            class="bar-fill h-full rounded-full bg-emerald-600"
+            style={`width: ${parisPctWidth}%`}
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Honest BOFiP / Legal / INSEE Note -->
+    <div id="sim-legal-box" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-[11.5px] text-slate-700 leading-snug">
+      <p id="sim-legal-text">{initialVerdict.legalNote}</p>
+      <p id="sim-insee-tip" class="hidden mt-1 font-medium text-slate-900">
+        Option 100 % gratuite (Micro/EI) : masquez votre adresse sur le répertoire Sirene via{" "}
+        <a
+          href={SITE.dataSource.inseeNonDiffusionUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline text-emerald-800 hover:text-emerald-950"
+        >
+          statut-diffusion-siret.insee.fr
+        </a>.
+      </p>
+    </div>
+
+    <!-- Top 3 Verified Parisian Domiciliation Offers -->
+    <div class="space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="sim-offers-heading" class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+          Top 3 domiciliations Paris agréées Préfecture (tarifs HT 2026)
+        </h2>
+        <a
+          id="sim-commune-page-link"
+          href={`/cfe/${initialCommune.slug}-${initialCommune.code_insee}/`}
+          class="text-xs font-semibold text-emerald-800 hover:underline shrink-0 whitespace-nowrap"
+        >
+          Fiche complète {initialCommune.commune} →
+        </a>
+      </div>
+
+      <div id="sim-offers-list" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden bg-white">
+        {
+          initialVerdict.providers.slice(0, 3).map((item, idx) => {
+            const link = buildOutboundLink(item.provider.id, placement, initialCommune.code_insee);
+            const isTop = idx === 0;
+            const ctaText =
+              isTop && item.netAnnualGain !== null && item.netAnnualGain > 0
+                ? `Économiser +${formatEur(item.netAnnualGain)}/an →`
+                : `Voir ${item.provider.name} →`;
+            return (
+              <div class:list={["px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5", isTop && "bg-emerald-50/40"]}>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-slate-950 text-sm">{item.provider.name}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+                    <span class="font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+                      {formatEurExact(item.monthlyHt)} HT/mois
+                    </span>{" "}
+                    · Total CFE Paris incluse :{" "}
+                    <strong class="text-slate-900 tabular-nums whitespace-nowrap">
+                      {formatEur(item.totalAnnualCostWithParisCfe)}/an
+                    </strong>
+                    {item.netAnnualGain !== null && item.netAnnualGain > 0 && (
+                      <span class="text-emerald-800 font-semibold tabular-nums whitespace-nowrap">
+                        {" "}· Gain net +{formatEur(item.netAnnualGain)}/an
+                      </span>
+                    )}
+                  </p>
+                </div>
+                <a
+                  href={link.href}
+                  rel={link.rel}
+                  target="_blank"
+                  data-out-provider={item.provider.id}
+                  data-out-placement={placement}
+                  data-out-insee={initialCommune.code_insee}
+                  class:list={[
+                    "inline-flex items-center justify-center min-h-10 px-3.5 rounded-lg text-xs font-semibold shrink-0 whitespace-nowrap transition-colors",
+                    isTop
+                      ? "bg-slate-950 text-white hover:bg-slate-800"
+                      : "bg-white text-slate-900 border border-slate-300 hover:border-slate-900",
+                  ]}
+                >
+                  {ctaText}
+                </a>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Discreet Contextual Strip: Legal / Transfer & Pro Bank -->
+    {
+      !compact && (
+        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+          <span>
+            <strong class="text-slate-900">Création SASU/EURL ou transfert de siège ?</strong>{" "}
+            <a
+              href={outboundMap.legalplace.href}
+              rel={outboundMap.legalplace.rel}
+              target="_blank"
+              data-out-provider="legalplace"
+              data-out-placement={`${placement}_legal`}
+              data-out-insee={initialCommune.code_insee}
+              class="underline hover:text-slate-950 font-medium"
+            >
+              LegalPlace
+            </a>{" "}
+            ·{" "}
+            <a
+              href={outboundMap.legalstart.href}
+              rel={outboundMap.legalstart.rel}
+              target="_blank"
+              data-out-provider="legalstart"
+              data-out-placement={`${placement}_legal`}
+              data-out-insee={initialCommune.code_insee}
+              class="underline hover:text-slate-950 font-medium"
+            >
+              Legalstart
+            </a>{" "}
+            ·{" "}
+            <a
+              href={outboundMap.keobiz.href}
+              rel={outboundMap.keobiz.rel}
+              target="_blank"
+              data-out-provider="keobiz"
+              data-out-placement={`${placement}_legal`}
+              data-out-insee={initialCommune.code_insee}
+              class="underline hover:text-slate-950 font-medium"
+            >
+              Keobiz
+            </a>
+          </span>
+          <span class="shrink-0">
+            Compte pro :{" "}
+            <a
+              href={outboundMap.qonto.href}
+              rel={outboundMap.qonto.rel}
+              target="_blank"
+              data-out-provider="qonto"
+              data-out-placement={`${placement}_bank`}
+              data-out-insee={initialCommune.code_insee}
+              class="underline text-slate-900 font-semibold hover:text-emerald-800"
+            >
+              Qonto (dès 9 € HT/mois) →
+            </a>
+          </span>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import {
+    evaluateSimulation,
+    formatEur,
+    formatEurExact,
+    formatPct,
+    buildMarkdownSummary,
+    type ActivityYear,
+    type CaBracketId,
+    type CommuneRecord,
+    type MailOption,
+    type MicroWorkMode,
+    type StatutJuridique,
+  } from "../lib/cfeEngine";
+  import { parseSearchIndex, searchCommunes, type SearchEntry } from "../lib/searchIndex";
+
+  const rootEl = document.getElementById("cfe-simulator");
+  if (rootEl) {
+    const root: HTMLElement = rootEl;
+    const STORAGE_KEY = "barometre_cfe_last_sim_v1";
+    const placement = root.dataset.placement || "simulator_home";
+    const outboundMap: Record<
+      string,
+      { href: string; rel: string; isAffiliate: boolean }
+    > = JSON.parse(root.dataset.outbound || "{}");
+
+    let currentCommune: CommuneRecord = JSON.parse(root.dataset.initialCommune || "{}");
+    let caBracket: CaBracketId = "t3";
+    let statut: StatutJuridique = "sasu";
+    let activityYear: ActivityYear = "full";
+    let mailOption: MailOption = "scan";
+    let microWorkMode: MicroWorkMode = "domicile";
+
+    let searchIndex: SearchEntry[] | null = null;
+    let searchIndexPromise: Promise<SearchEntry[]> | null = null;
+    const deptCache = new Map<string, Record<string, CommuneRecord>>();
+
+    const inputEl = document.getElementById("sim-commune-input") as HTMLInputElement;
+    const clearBtn = document.getElementById("sim-commune-clear") as HTMLButtonElement;
+    const acList = document.getElementById("sim-ac-list") as HTMLUListElement;
+    const inseeBadge = document.getElementById("sim-insee-badge") as HTMLElement;
+    const caSelect = document.getElementById("sim-ca-select") as HTMLSelectElement;
+    const yearSelect = document.getElementById("sim-year-select") as HTMLSelectElement;
+    const microModeWrap = document.getElementById("sim-micro-mode-wrap") as HTMLElement;
+    const copyMdBtn = document.getElementById("sim-copy-md") as HTMLButtonElement;
+    const copyUrlBtn = document.getElementById("sim-copy-url") as HTMLButtonElement;
+    const copyFeedback = document.getElementById("sim-copy-feedback") as HTMLElement;
+
+    const bannerEl = document.getElementById("sim-verdict-banner") as HTMLElement;
+    const eyebrowEl = document.getElementById("sim-verdict-eyebrow") as HTMLElement;
+    const heroNetEl = document.getElementById("sim-hero-net") as HTMLElement;
+    const heroGrossEl = document.getElementById("sim-hero-gross") as HTMLElement;
+    const equationEl = document.getElementById("sim-equation") as HTMLElement;
+    const heroFeesEl = document.getElementById("sim-hero-fees-note") as HTMLElement;
+    const verdictSubEl = document.getElementById("sim-verdict-sub") as HTMLElement;
+    const localNameEl = document.getElementById("sim-local-name") as HTMLElement;
+    const localRateEl = document.getElementById("sim-local-rate") as HTMLElement;
+    const localCfeEl = document.getElementById("sim-local-cfe") as HTMLElement;
+    const parisRateEl = document.getElementById("sim-paris-rate") as HTMLElement;
+    const parisCfeEl = document.getElementById("sim-paris-cfe") as HTMLElement;
+    const barLocalEl = document.getElementById("sim-bar-local") as HTMLElement;
+    const barParisEl = document.getElementById("sim-bar-paris") as HTMLElement;
+    const legalBoxEl = document.getElementById("sim-legal-box") as HTMLElement;
+    const legalTextEl = document.getElementById("sim-legal-text") as HTMLElement;
+    const inseeTipEl = document.getElementById("sim-insee-tip") as HTMLElement;
+    const offersHeadingEl = document.getElementById("sim-offers-heading") as HTMLElement;
+    const offersListEl = document.getElementById("sim-offers-list") as HTMLElement;
+    const communeLinkEl = document.getElementById("sim-commune-page-link") as HTMLAnchorElement;
+
+    function getDeptFromInsee(insee: string): string {
+      return insee.startsWith("97") ? insee.slice(0, 3) : insee.slice(0, 2);
+    }
+
+    async function ensureSearchIndex(): Promise<SearchEntry[]> {
+      if (searchIndex) return searchIndex;
+      if (!searchIndexPromise) {
+        searchIndexPromise = fetch("/data/search-index.txt")
+          .then((r) => r.text())
+          .then((txt) => {
+            searchIndex = parseSearchIndex(txt);
+            return searchIndex;
+          });
+      }
+      return searchIndexPromise;
+    }
+
+    async function loadCommuneByInsee(insee: string, knownDept?: string): Promise<CommuneRecord | null> {
+      const clean = insee.toUpperCase();
+      const dept = knownDept || getDeptFromInsee(clean);
+      if (!deptCache.has(dept)) {
+        const res = await fetch(`/data/dept/${dept}.json`);
+        if (!res.ok) return null;
+        const payload = await res.json();
+        const mapped: Record<string, CommuneRecord> = {};
+        for (const [k, raw] of Object.entries<any>(payload.communes || {})) {
+          mapped[k] = {
+            code_insee: raw.i,
+            commune: raw.n,
+            slug: raw.s,
+            dept: raw.d,
+            cps: raw.cp ? String(raw.cp).split(",") : [],
+            pop: raw.p || 0,
+            epci: raw.e || "",
+            regime: raw.r || "",
+            taux: typeof raw.t === "number" ? raw.t : null,
+            bases: Array.isArray(raw.b) ? raw.b : null,
+            etat: raw.st === "ok" ? "ok" : raw.st === "bnd" ? "base_non_diffusee" : "aucun_taux",
+            cfe_t3:
+              raw.st === "ok" && Array.isArray(raw.b) && typeof raw.t === "number"
+                ? Math.round((raw.b[2] * raw.t) / 100)
+                : null,
+          };
+        }
+        deptCache.set(dept, mapped);
+      }
+      return deptCache.get(dept)?.[clean] ?? null;
+    }
+
+    function escapeHtml(s: string): string {
+      return s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildDynamicHref(providerId: string, insee: string): { href: string; rel: string } {
+      const cfg = outboundMap[providerId];
+      if (!cfg) return { href: "/", rel: "noopener noreferrer" };
+      if (cfg.isAffiliate) {
+        return {
+          href: `/go/${providerId}?p=${encodeURIComponent(placement)}&insee=${encodeURIComponent(insee)}`,
+          rel: "sponsored noopener noreferrer",
+        };
+      }
+      return { href: cfg.href, rel: cfg.rel };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            insee: currentCommune.code_insee,
+            dept: currentCommune.dept,
+            ca: caBracket,
+            statut,
+            year: activityYear,
+            mail: mailOption,
+            microMode: microWorkMode,
+          }),
+        );
+      } catch {
+        // Ignore private browsing quota errors
+      }
+    }
+
+    function syncControlsUi() {
+      caSelect.value = caBracket;
+      yearSelect.value = activityYear;
+      inseeBadge.textContent = `INSEE ${currentCommune.code_insee}`;
+
+      document.querySelectorAll<HTMLButtonElement>("[data-statut]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.statut === statut));
+      });
+      document.querySelectorAll<HTMLButtonElement>("[data-mail]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.mail === mailOption));
+      });
+      document.querySelectorAll<HTMLButtonElement>("[data-micro-mode]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.microMode === microWorkMode));
+      });
+      document.querySelectorAll<HTMLButtonElement>(".quick-pill").forEach((b) => {
+        const active = b.dataset.quickInsee === currentCommune.code_insee;
+        b.classList.toggle("bg-slate-900", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("border-slate-900", active);
+        b.classList.toggle("bg-slate-50", !active);
+        b.classList.toggle("text-slate-700", !active);
+        b.classList.toggle("border-slate-200", !active);
+      });
+
+      microModeWrap.classList.toggle("hidden", statut !== "micro");
+    }
+
+    function render() {
+      syncControlsUi();
+      const v = evaluateSimulation(currentCommune, {
+        caBracket,
+        statut,
+        activityYear,
+        mailOption,
+        microWorkMode,
+      });
+
+      const isCaution = v.verdictCategory === "micro_domicile_caution";
+      const isPositive =
+        v.verdictCategory === "societe_net_gain" ||
+        v.verdictCategory === "societe_autofinance" ||
+        v.verdictCategory === "micro_itinerant_nuance";
+
+      bannerEl.className = isCaution
+        ? "rounded-xl p-3.5 sm:p-4 bg-amber-50 border border-amber-200"
+        : isPositive
+          ? "rounded-xl p-3.5 sm:p-4 bg-emerald-50 border border-emerald-200"
+          : "rounded-xl p-3.5 sm:p-4 bg-slate-50 border border-slate-200";
+
+      eyebrowEl.className = isCaution
+        ? "text-xs font-bold uppercase tracking-wider text-amber-900"
+        : isPositive
+          ? "text-xs font-bold uppercase tracking-wider text-emerald-800"
+          : "text-xs font-bold uppercase tracking-wider text-slate-700";
+
+      eyebrowEl.textContent =
+        v.verdictCategory === "micro_domicile_caution"
+          ? "Alerte BOFiP · Micro-entreprise au domicile"
+          : v.verdictCategory === "micro_itinerant_nuance"
+            ? "Nuance BOFiP · Micro-entreprise hors domicile"
+            : v.verdictCategory === "exempt_zero_cfe"
+              ? "Exonération CFE de plein droit · 0 €"
+              : v.verdictCategory === "privacy_and_prestige"
+                ? "Arbitrage Vie Privée & Prestige Paris"
+                : v.verdictCategory === "incomplete_data"
+                  ? "Barème REI 2025 partiel"
+                  : "Arbitrage Société (SASU / EURL / SCI) · REI 2025";
+
+      heroNetEl.className = isCaution
+        ? "text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-900 tabular-nums leading-none mt-1"
+        : isPositive
+          ? "text-3xl sm:text-[2.1rem] font-extrabold tracking-tight text-emerald-800 tabular-nums leading-none mt-1"
+          : "text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums leading-none mt-1";
+
+      if (v.verdictCategory === "exempt_zero_cfe") {
+        heroNetEl.textContent = "0 € de CFE due";
+      } else if (v.verdictCategory === "incomplete_data") {
+        heroNetEl.textContent = "Base non diffusée";
+      } else if (v.verdictCategory === "privacy_and_prestige") {
+        heroNetEl.textContent = "Protection vie privée";
+      } else if (v.verdictCategory === "micro_domicile_caution") {
+        heroNetEl.textContent = "CFE due au domicile";
+      } else if (v.bestProvider.netAnnualGain !== null && v.bestProvider.netAnnualGain > 0) {
+        heroNetEl.textContent = `+${formatEur(v.bestProvider.netAnnualGain)}/an`;
+      } else {
+        heroNetEl.textContent = `${v.bestProvider.reimbursementPct ?? 0} % autofinancé`;
+      }
+
+      if (v.communeCfe.status === "exempt") {
+        heroGrossEl.textContent = "0 €/an";
+      } else if (v.grossCfeSavings !== null) {
+        heroGrossEl.textContent =
+          v.grossCfeSavings > 0 ? `-${formatEur(v.grossCfeSavings)}/an` : "0 €/an";
+      } else {
+        heroGrossEl.textContent = "N/D";
+      }
+
+      // Equation line
+      if (isCaution) {
+        equationEl.className =
+          "mt-2.5 font-mono text-xs font-semibold text-amber-950 bg-white/85 border border-amber-200 rounded-lg px-2.5 py-1.5 tabular-nums";
+        equationEl.textContent = `BOFiP : CFE due à ${currentCommune.commune} (${formatEur(v.communeCfe.cfeHorsFrais)}/an) — écart Paris non sécurisé en micro sédentaire`;
+      } else if (
+        v.verdictCategory === "societe_net_gain" ||
+        v.verdictCategory === "societe_autofinance" ||
+        v.verdictCategory === "micro_itinerant_nuance"
+      ) {
+        const annualCostLabel =
+          statut === "micro"
+            ? `${formatEur(Math.round(v.bestProvider.annualHt * 1.2))} TTC`
+            : `${formatEur(v.bestProvider.annualHt)} HT`;
+        const effectiveNet =
+          statut === "micro" && v.grossCfeSavings !== null
+            ? v.grossCfeSavings - Math.round(v.bestProvider.annualHt * 1.2)
+            : v.bestProvider.netAnnualGain ?? 0;
+        equationEl.className =
+          "mt-2.5 font-mono text-xs font-semibold text-slate-900 bg-white/85 border border-emerald-200/80 rounded-lg px-2.5 py-1.5 tabular-nums";
+        equationEl.textContent = `${formatEur(v.grossCfeSavings)} (économie CFE) − ${annualCostLabel} (${v.bestProvider.provider.name}) = ${effectiveNet >= 0 ? "+" : ""}${formatEur(effectiveNet)}/an`;
+      } else {
+        equationEl.className =
+          "mt-2.5 font-mono text-xs font-semibold text-slate-800 bg-white/85 border border-slate-200 rounded-lg px-2.5 py-1.5 tabular-nums";
+        equationEl.textContent = v.headline;
+      }
+
+      heroFeesEl.textContent = v.deductibleChargeNote
+        ? "Effet CFE au 1er janvier suivant · Hors frais uniques de transfert (~250–350 € si société existante) & frais DGFiP 3 % (art. 1641 CGI)."
+        : "Micro / EI en franchise de TVA : tarifs affichés HT et TTC · Hors frais DGFiP 3 % (art. 1641 CGI).";
+
+      verdictSubEl.textContent = v.subheadline;
+
+      // Bars
+      const localVal = v.communeCfe.cfeHorsFrais ?? 0;
+      const parisVal = v.parisCfe.cfeHorsFrais ?? 0;
+      const maxVal = Math.max(localVal, parisVal, 100);
+      localNameEl.textContent = currentCommune.commune;
+      localRateEl.textContent =
+        v.communeCfe.status === "ok"
+          ? `(${formatPct(currentCommune.taux)} · base ${formatEur(v.communeCfe.baseMinimumEffective)})`
+          : v.communeCfe.status === "exempt"
+            ? "(Exonéré Art. 1478 / 1647 D CGI)"
+            : `(${formatPct(currentCommune.taux)} · base non diffusée)`;
+      localCfeEl.textContent =
+        v.communeCfe.cfeHorsFrais !== null ? `${formatEur(v.communeCfe.cfeHorsFrais)}/an` : "N/D";
+
+      parisRateEl.textContent =
+        v.parisCfe.status === "ok"
+          ? `(16,52 % · base ${formatEur(v.parisCfe.baseMinimumEffective)})`
+          : "(Exonéré 0 €)";
+      parisCfeEl.textContent =
+        v.parisCfe.cfeHorsFrais !== null ? `${formatEur(v.parisCfe.cfeHorsFrais)}/an` : "N/D";
+
+      barLocalEl.style.width = `${localVal === 0 ? 4 : Math.max(8, Math.round((localVal / maxVal) * 100))}%`;
+      barParisEl.style.width = `${parisVal === 0 ? 4 : Math.max(8, Math.round((parisVal / maxVal) * 100))}%`;
+
+      legalBoxEl.className = isCaution
+        ? "rounded-lg bg-amber-50/70 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed"
+        : "rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed";
+      legalTextEl.textContent = v.legalNote;
+      inseeTipEl.classList.toggle("hidden", !v.showInseeFreeTip);
+
+      communeLinkEl.href = `/cfe/${currentCommune.slug}-${currentCommune.code_insee}/`;
+      communeLinkEl.textContent = `Fiche complète ${currentCommune.commune} →`;
+
+      // Update contextual legal links insee attribute
+      root.querySelectorAll<HTMLAnchorElement>("a[data-out-insee]").forEach((a) => {
+        a.dataset.outInsee = currentCommune.code_insee;
+      });
+
+      offersHeadingEl.textContent = isCaution
+        ? "Adresses Paris (confidentialité factures uniquement — ne réduit pas la CFE au domicile)"
+        : statut === "micro"
+          ? "Top 3 domiciliations Paris agréées Préfecture (tarifs HT & TTC 2026)"
+          : "Top 3 domiciliations Paris agréées Préfecture (tarifs HT 2026)";
+
+      // Render top 3 domiciliation offers
+      offersListEl.innerHTML = v.providers
+        .slice(0, 3)
+        .map((item, idx) => {
+          const link = buildDynamicHref(item.provider.id, currentCommune.code_insee);
+          const isTop = idx === 0 && !isCaution;
+          const showGain =
+            !isCaution &&
+            v.verdictCategory !== "exempt_zero_cfe" &&
+            v.verdictCategory !== "privacy_and_prestige" &&
+            item.netAnnualGain !== null &&
+            item.netAnnualGain > 0;
+          const ttcMonthly = item.monthlyHt * 1.2;
+          const priceLabel =
+            statut === "micro"
+              ? `${formatEurExact(item.monthlyHt)} HT/mois (${formatEurExact(ttcMonthly)} TTC)`
+              : `${formatEurExact(item.monthlyHt)} HT/mois`;
+          const netSpan = showGain
+            ? ` <span class="text-emerald-800 font-semibold tabular-nums whitespace-nowrap">· Gain net +${formatEur(item.netAnnualGain)}/an</span>`
+            : "";
+          const ctaText =
+            isTop && showGain
+              ? `Économiser +${formatEur(item.netAnnualGain)}/an →`
+              : `Voir ${item.provider.name} →`;
+
+          return `<div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${isTop ? "bg-emerald-50/40" : ""}">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-slate-950 text-sm">${escapeHtml(item.provider.name)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(item.badge)}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5 leading-snug">
+                <span class="font-semibold text-slate-900 tabular-nums whitespace-nowrap">${escapeHtml(priceLabel)}</span>
+                · Total CFE Paris incluse : <strong class="text-slate-900 tabular-nums whitespace-nowrap">${formatEur(item.totalAnnualCostWithParisCfe)}/an</strong>${netSpan}
+              </p>
+            </div>
+            <a
+              href="${escapeHtml(link.href)}"
+              rel="${link.rel}"
+              target="_blank"
+              data-out-provider="${escapeHtml(item.provider.id)}"
+              data-out-placement="${escapeHtml(placement)}"
+              data-out-insee="${escapeHtml(currentCommune.code_insee)}"
+              class="inline-flex items-center justify-center min-h-10 px-3.5 rounded-lg text-xs font-semibold shrink-0 whitespace-nowrap transition-colors ${isTop ? "bg-slate-950 text-white hover:bg-slate-800" : "bg-white text-slate-900 border border-slate-300 hover:border-slate-900"}"
+            >${escapeHtml(ctaText)}</a>
+          </div>`;
+        })
+        .join("");
+
+      saveState();
+    }
+
+    async function selectCommune(insee: string, dept?: string) {
+      const loaded = await loadCommuneByInsee(insee, dept);
+      if (!loaded) return;
+      currentCommune = loaded;
+      const cpLabel = loaded.cps[0] ?? loaded.dept;
+      inputEl.value = `${loaded.commune} (${cpLabel})`;
+      acList.classList.add("hidden");
+      inputEl.setAttribute("aria-expanded", "false");
+      render();
+    }
+
+    // Autocomplete events
+    inputEl.addEventListener("focus", () => {
+      ensureSearchIndex();
+    });
+
+    inputEl.addEventListener("input", async () => {
+      const q = inputEl.value.trim();
+      if (q.length < 2) {
+        acList.classList.add("hidden");
+        inputEl.setAttribute("aria-expanded", "false");
+        return;
+      }
+      const index = await ensureSearchIndex();
+      const matches = searchCommunes(index, q, 8);
+      if (matches.length === 0) {
+        acList.innerHTML = `<li class="px-3.5 py-2.5 text-xs text-slate-500">Aucune commune trouvée pour « ${escapeHtml(q)} ».</li>`;
+      } else {
+        acList.innerHTML = matches
+          .map((m) => {
+            const cp = m.cps[0] ?? m.dept;
+            return `<li role="option">
+              <button
+                type="button"
+                data-ac-insee="${escapeHtml(m.insee)}"
+                data-ac-dept="${escapeHtml(m.dept)}"
+                class="w-full text-left px-3.5 py-2.5 hover:bg-emerald-50 flex items-center justify-between gap-2 text-sm cursor-pointer"
+              >
+                <span class="font-medium text-slate-900">${escapeHtml(m.name)} <span class="text-slate-500 font-normal">(${escapeHtml(m.dept)})</span></span>
+                <span class="font-mono text-xs text-slate-500 tabular-nums">${escapeHtml(cp)}</span>
+              </button>
+            </li>`;
+          })
+          .join("");
+      }
+      acList.classList.remove("hidden");
+      inputEl.setAttribute("aria-expanded", "true");
+    });
+
+    acList.addEventListener("click", (ev) => {
+      const btn = (ev.target as HTMLElement)?.closest?.<HTMLButtonElement>("button[data-ac-insee]");
+      if (!btn) return;
+      selectCommune(btn.dataset.acInsee || "", btn.dataset.acDept);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      inputEl.value = "";
+      inputEl.focus();
+      acList.classList.add("hidden");
+      inputEl.setAttribute("aria-expanded", "false");
+    });
+
+    document.addEventListener("click", (ev) => {
+      if (!acList.contains(ev.target as Node) && ev.target !== inputEl) {
+        acList.classList.add("hidden");
+        inputEl.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Quick pills
+    root.querySelectorAll<HTMLButtonElement>(".quick-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectCommune(btn.dataset.quickInsee || "", btn.dataset.quickDept);
+      });
+    });
+
+    // Selects & segmented controls
+    caSelect.addEventListener("change", () => {
+      caBracket = caSelect.value as CaBracketId;
+      render();
+    });
+
+    yearSelect.addEventListener("change", () => {
+      activityYear = yearSelect.value as ActivityYear;
+      render();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-statut]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        statut = (btn.dataset.statut as StatutJuridique) || "sasu";
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-mail]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mailOption = (btn.dataset.mail as MailOption) || "scan";
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>("[data-micro-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        microWorkMode = (btn.dataset.microMode as MicroWorkMode) || "domicile";
+        render();
+      });
+    });
+
+    // Copy Markdown & Shareable URL
+    copyMdBtn.addEventListener("click", async () => {
+      const verdict = evaluateSimulation(currentCommune, {
+        caBracket,
+        statut,
+        activityYear,
+        mailOption,
+        microWorkMode,
+      });
+      const md = buildMarkdownSummary(verdict);
+      try {
+        await navigator.clipboard.writeText(md);
+        copyFeedback.textContent = "Bilan Markdown copié dans le presse-papiers.";
+      } catch {
+        copyFeedback.textContent = "Copie prête : " + verdict.headline;
+      }
+    });
+
+    copyUrlBtn.addEventListener("click", async () => {
+      const shareUrl = new URL(window.location.origin + "/");
+      shareUrl.searchParams.set("insee", currentCommune.code_insee);
+      shareUrl.searchParams.set("ca", caBracket);
+      shareUrl.searchParams.set("statut", statut);
+      if (activityYear !== "full") shareUrl.searchParams.set("year", activityYear);
+      if (mailOption !== "scan") shareUrl.searchParams.set("mail", mailOption);
+      if (statut === "micro") shareUrl.searchParams.set("mode", microWorkMode);
+      window.history.replaceState({}, "", shareUrl.toString());
+      try {
+        await navigator.clipboard.writeText(shareUrl.toString());
+        copyFeedback.textContent = "Lien pré-rempli copié et mis à jour dans la barre d'adresse.";
+      } catch {
+        copyFeedback.textContent = shareUrl.toString();
+      }
+    });
+
+    // Hydrate from URL params (?insee=33063&ca=t3&statut=sasu) OR localStorage on home page
+    (async () => {
+      const sp = new URLSearchParams(window.location.search);
+      const urlInsee = sp.get("insee");
+      const urlCa = sp.get("ca") as CaBracketId | null;
+      const urlStatut = sp.get("statut") as StatutJuridique | null;
+      const urlYear = sp.get("year") as ActivityYear | null;
+      const urlMail = sp.get("mail") as MailOption | null;
+      const urlMode = sp.get("mode") as MicroWorkMode | null;
+
+      const validCa = new Set(["t0", "t1", "t2", "t3", "t4", "t5", "t6"]);
+
+      if (urlInsee || urlCa || urlStatut) {
+        if (urlCa && validCa.has(urlCa)) caBracket = urlCa;
+        if (urlStatut === "sasu" || urlStatut === "micro") statut = urlStatut;
+        if (urlYear === "year1" || urlYear === "year2" || urlYear === "full") activityYear = urlYear;
+        if (urlMail === "scan" || urlMail === "reexpedition") mailOption = urlMail;
+        if (urlMode === "domicile" || urlMode === "itinerant") microWorkMode = urlMode;
+        if (urlInsee && /^(?:[0-9]{5}|2[AB][0-9]{3})$/i.test(urlInsee)) {
+          await selectCommune(urlInsee);
+          return;
+        }
+        render();
+        return;
+      }
+
+      // Restore localStorage only on homepage (not on specific commune pages)
+      if (window.location.pathname === "/") {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (saved && saved.insee) {
+            if (validCa.has(saved.ca)) caBracket = saved.ca;
+            if (saved.statut === "sasu" || saved.statut === "micro") statut = saved.statut;
+            if (saved.year === "year1" || saved.year === "year2" || saved.year === "full") activityYear = saved.year;
+            if (saved.mail === "scan" || saved.mail === "reexpedition") mailOption = saved.mail;
+            if (saved.microMode === "domicile" || saved.microMode === "itinerant") microWorkMode = saved.microMode;
+            if (saved.insee !== currentCommune.code_insee) {
+              await selectCommune(saved.insee, saved.dept);
+              return;
+            }
+            render();
+          }
+        } catch {
+          // Ignore malformed storage
+        }
+      }
+    })();
+  }
+</script>

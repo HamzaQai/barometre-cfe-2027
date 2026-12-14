@@ -1,0 +1,197 @@
+---
+import "../styles/global.css";
+import { SITE } from "../config/site";
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  minimalChrome?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  jsonLd,
+  minimalChrome = false,
+} = Astro.props;
+
+const normalizedPath = canonicalPath.endsWith("/") || canonicalPath.includes(".")
+  ? canonicalPath
+  : `${canonicalPath}/`;
+const canonicalUrl = new URL(normalizedPath, SITE.url).toString();
+const pathname = Astro.url.pathname;
+
+const navLinks = [
+  { href: "/", label: "Simulateur" },
+  { href: "/departements/", label: "Départements" },
+  { href: "/comparatif/", label: "Comparatifs" },
+  { href: "/analyses/", label: "Analyses" },
+  { href: "/integrer/", label: "Widget" },
+  { href: "/methodologie/", label: "Méthodologie" },
+];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Baromètre CFE — Analyses" href="/feed.xml" />
+    {
+      jsonLd && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+        />
+      )
+    }
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#faf9f6] text-[#0f172a]">
+    {
+      !minimalChrome && (
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-4">
+            <a
+              href="/"
+              class="inline-flex items-center gap-2 font-bold tracking-tight text-slate-950 text-base shrink-0"
+            >
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="#0F172A" />
+                <path
+                  d="M8 22V14.5L16 9L24 14.5V22"
+                  stroke="#FAF9F6"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M13 22V16.5H19V22"
+                  stroke="#10B981"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Baromètre <span class="text-emerald-700">CFE</span></span>
+            </a>
+
+            <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-5">
+              {navLinks.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+                return (
+                  <a
+                    href={item.href}
+                    class:list={[
+                      "text-sm font-medium transition-colors py-1",
+                      active
+                        ? "text-slate-950 font-semibold border-b-2 border-emerald-700"
+                        : "text-slate-600 hover:text-slate-950",
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                REI 2025 · 34 905 communes
+              </span>
+              <details class="md:hidden relative">
+                <summary class="list-none cursor-pointer inline-flex items-center justify-center min-h-11 min-w-11 px-2.5 rounded-lg border border-slate-300 text-slate-800 text-sm font-medium bg-white">
+                  Menu
+                </summary>
+                <div class="absolute right-0 mt-2 w-56 rounded-xl bg-white border border-slate-200 shadow-lg p-2 flex flex-col gap-1 z-40">
+                  {navLinks.map((item) => (
+                    <a
+                      href={item.href}
+                      class="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            </div>
+          </div>
+        </header>
+      )
+    }
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    {
+      !minimalChrome && (
+        <footer class="mt-16 border-t border-slate-200 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div class="md:col-span-2 space-y-2.5">
+              <p class="font-bold text-slate-950">Baromètre CFE &amp; Domiciliation</p>
+              <p class="text-slate-600 leading-relaxed max-w-md">
+                Observatoire indépendant de la Cotisation Foncière des Entreprises sur les
+                34 905 communes françaises, compilé depuis le fichier officiel{" "}
+                <strong class="font-medium text-slate-800">DGFiP — REI 2025</strong> (Licence
+                Ouverte 2.0 Etalab).
+              </p>
+              <p class="text-xs text-slate-500">
+                Édité par {SITE.publisher.legalName} ({SITE.publisher.status}), SIREN{" "}
+                <span class="tabular-nums">{SITE.publisher.siren}</span>, {SITE.publisher.city}.{" "}
+                {SITE.publisher.vatNotice}. Zéro cookie publicitaire.
+              </p>
+            </div>
+
+            <div>
+              <p class="font-semibold text-slate-900 mb-2.5">Outils &amp; Données</p>
+              <ul class="space-y-1.5 text-slate-600">
+                <li><a href="/" class="hover:text-slate-950">Simulateur 35 000 communes</a></li>
+                <li><a href="/departements/" class="hover:text-slate-950">Annuaire 101 départements</a></li>
+                <li><a href="/comparatif/" class="hover:text-slate-950">Duels domiciliation &amp; statuts</a></li>
+                <li><a href="/analyses/" class="hover:text-slate-950">Études &amp; palmarès REI 2025</a></li>
+                <li><a href="/integrer/" class="hover:text-slate-950">Widget embarquable gratuit</a></li>
+                <li><a href="/api/cfe-top-villes.json" class="hover:text-slate-950">Open Data JSON (Top 50)</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-semibold text-slate-900 mb-2.5">Transparence &amp; Légal</p>
+              <ul class="space-y-1.5 text-slate-600">
+                <li><a href="/methodologie/" class="hover:text-slate-950">Méthodologie &amp; BOFiP</a></li>
+                <li><a href="/mentions-legales/" class="hover:text-slate-950">Mentions légales</a></li>
+                <li><a href="/confidentialite/" class="hover:text-slate-950">Confidentialité (0 cookie)</a></li>
+                <li><a href="/llms.txt" class="hover:text-slate-950">Index IA (llms.txt)</a></li>
+                <li><a href="/feed.xml" class="hover:text-slate-950">Flux RSS</a></li>
+              </ul>
+            </div>
+          </div>
+        </footer>
+      )
+    }
+
+    <script is:inline src="/js/outbound-beacon.js" defer></script>
+  </body>
+</html>

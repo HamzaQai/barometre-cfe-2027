@@ -1,0 +1,282 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CfeSimulator from "../../components/CfeSimulator.astro";
+import topCommunes from "../../data/top-communes.json";
+import departements from "../../data/departements.json";
+import {
+  CA_BRACKETS,
+  PARIS_REF,
+  computeCommuneCfe,
+  evaluateSimulation,
+  formatEur,
+  formatPct,
+  type CommuneRecord,
+} from "../../lib/cfeEngine";
+import { SITE } from "../../config/site";
+
+export function getStaticPaths() {
+  const list = topCommunes as CommuneRecord[];
+  return list.map((commune) => ({
+    params: { slug: `${commune.slug}-${commune.code_insee}` },
+    props: { commune },
+  }));
+}
+
+interface Props {
+  commune: CommuneRecord;
+}
+
+const { commune } = Astro.props;
+const deptInfo = departements.find((d) => d.code === commune.dept);
+const verdict = evaluateSimulation(commune);
+const cfeT3 = verdict.communeCfe.cfeHorsFrais;
+const isOk = commune.etat === "ok" && cfeT3 !== null;
+const canonicalPath = `/cfe/${commune.slug}-${commune.code_insee}/`;
+
+const title = isOk
+  ? `CFE ${commune.commune} (${commune.dept}) 2025–2026 : ${formatEur(cfeT3)} en tranche 3 (${formatPct(commune.taux)}) vs Paris 69 €`
+  : `CFE ${commune.commune} (${commune.dept}) 2025–2026 : barème officiel REI DGFiP`;
+
+const description = isOk
+  ? `Barème officiel CFE à ${commune.commune} (${commune.code_insee}) issu du REI 2025 DGFiP : taux ${formatPct(commune.taux)}, base minimum T3 ${formatEur(commune.bases?.[2])}, soit ${formatEur(cfeT3)}/an contre 69 €/an à Paris.`
+  : `Consultez les données officielles DGFiP REI 2025 de CFE à ${commune.commune} (${commune.code_insee}) et comparez avec une domiciliation à Paris.`;
+
+const sameDeptSiblings = (topCommunes as CommuneRecord[])
+  .filter((c) => c.dept === commune.dept && c.code_insee !== commune.code_insee)
+  .slice(0, 8);
+
+const faqItems = isOk
+  ? [
+      {
+        q: `Quel est le taux officiel de CFE à ${commune.commune} (${commune.code_insee}) ?`,
+        a: `D'après le fichier REI 2025 de la DGFiP, le taux global CFE hors zone d'activité à ${commune.commune} est de ${formatPct(commune.taux)} (contre 16,52 % à Paris).`,
+      },
+      {
+        q: `Quel est le montant de la CFE à ${commune.commune} entre 32 601 € et 100 000 € de CA ?`,
+        a: `En tranche 3 (32 601 € – 100 000 € de CA N-2), la base minimum votée à ${commune.commune} est de ${formatEur(commune.bases?.[2])}, soit une cotisation estimée à ${formatEur(cfeT3)}/an hors frais de gestion (~1 %), contre 69 €/an à Paris.`,
+      },
+      {
+        q: `Peut-on légalement domicilier son entreprise à Paris pour réduire la CFE de ${commune.commune} ?`,
+        a: `Pour une société (SASU, EURL, SAS, SARL, SCI) sans autre local commercial physique, domicilier le siège social chez une société agréée Préfecture à Paris rattache légalement la CFE minimum à Paris (Art. 1473 & 1647 D CGI). En micro-entreprise sédentaire au domicile, la doctrine BOFiP (BOI-IF-CFE-20-20-40-10) rattache l'impôt au lieu réel d'exercice.`,
+      },
+    ]
+  : [
+      {
+        q: `Pourquoi la base minimum CFE de ${commune.commune} n'est-elle pas renseignée ?`,
+        a: `Le fichier REI 2025 publié par la DGFiP ne diffuse pas de base minimum consolidée pour ${commune.commune} (${commune.code_insee}). Seul votre avis d'imposition sur impots.gouv.fr fait foi.`,
+      },
+      {
+        q: `Combien coûte la CFE minimum à Paris en comparaison ?`,
+        a: `À Paris (75056), la CFE minimum est de 69 €/an hors frais de gestion jusqu'à 100 000 € de chiffre d'affaires (taux 16,52 %, base 416 €).`,
+      },
+    ];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE.url}/` },
+        ...(deptInfo
+          ? [
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: `${deptInfo.name} (${deptInfo.code})`,
+                item: `${SITE.url}/departement/${deptInfo.code}-${deptInfo.slug}/`,
+              },
+            ]
+          : []),
+        {
+          "@type": "ListItem",
+          position: deptInfo ? 3 : 2,
+          name: `${commune.commune} (${commune.code_insee})`,
+          item: `${SITE.url}${canonicalPath}`,
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-10">
+    <!-- Breadcrumb -->
+    <nav aria-label="Fil d'Ariane" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+      <a href="/" class="hover:text-slate-950">Accueil</a>
+      <span>/</span>
+      <a href="/departements/" class="hover:text-slate-950">Départements</a>
+      {
+        deptInfo && (
+          <>
+            <span>/</span>
+            <a href={`/departement/${deptInfo.code}-${deptInfo.slug}/`} class="hover:text-slate-950">
+              {deptInfo.name} ({deptInfo.code})
+            </a>
+          </>
+        )
+      }
+      <span>/</span>
+      <span class="text-slate-800 font-medium">{commune.commune}</span>
+    </nav>
+
+    <!-- Commune Header -->
+    <header class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+          DGFiP · REI 2025 officiel
+        </span>
+        <span class="font-mono text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full tabular-nums">
+          INSEE {commune.code_insee}
+        </span>
+        {
+          commune.epci && (
+            <span class="text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+              {commune.epci} ({commune.regime || "FPU"})
+            </span>
+          )
+        }
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-tight">
+        CFE à {commune.commune} ({commune.dept}) : barème 2025–2026 et arbitrage Paris
+      </h1>
+      <p class="text-sm text-slate-600 max-w-3xl">
+        Population : <strong class="text-slate-900 tabular-nums">{commune.pop.toLocaleString("fr-FR")}</strong> habitants
+        {commune.cps.length > 0 && (
+          <> · Codes postaux : <strong class="font-mono text-slate-800 tabular-nums">{commune.cps.slice(0, 5).join(", ")}</strong>{commune.cps.length > 5 ? "…" : ""}</>
+        )}
+        {isOk && (
+          <> · Taux CFE officiel : <strong class="text-slate-950 tabular-nums">{formatPct(commune.taux)}</strong> (vs 16,52 % à Paris).</>
+        )}
+      </p>
+    </header>
+
+    <!-- Live Simulator Pre-loaded on this Commune -->
+    <CfeSimulator initialCommune={commune} placement={`commune_${commune.code_insee}`} />
+
+    <!-- Full 6-Bracket Official Art. 1647 D CGI Table -->
+    <section class="surface-card p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-950">
+          Barème complet des 6 tranches CFE à {commune.commune} (Art. 1647 D CGI)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Cotisations hors frais de gestion DGFiP (~1 %, art. 1641 CGI) et hors taxes consulaires éventuelles (CMA/CCI).
+          Exonération totale la 1re année de création et pour tout CA N-2 ≤ 5 000 €.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <th class="py-2.5 px-3 font-semibold">Tranche de CA annuel (N-2)</th>
+              <th class="py-2.5 px-3 font-semibold text-right">Base min. {commune.commune}</th>
+              <th class="py-2.5 px-3 font-semibold text-right">CFE {commune.commune}</th>
+              <th class="py-2.5 px-3 font-semibold text-right">CFE 2e année (-50 %)</th>
+              <th class="py-2.5 px-3 font-semibold text-right">CFE Paris (75)</th>
+              <th class="py-2.5 px-3 font-semibold text-right">Écart vs Paris</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {
+              CA_BRACKETS.map((b) => {
+                const loc = computeCommuneCfe(commune, b.id, "full");
+                const locY2 = computeCommuneCfe(commune, b.id, "year2");
+                const par = computeCommuneCfe(PARIS_REF, b.id, "full");
+                const diff =
+                  loc.cfeHorsFrais !== null && par.cfeHorsFrais !== null
+                    ? loc.cfeHorsFrais - par.cfeHorsFrais
+                    : null;
+                return (
+                  <tr class:list={[b.id === "t3" && "bg-emerald-50/50"]}>
+                    <td class="py-2.5 px-3 font-medium text-slate-900">{b.label}</td>
+                    <td class="py-2.5 px-3 text-right tabular-nums text-slate-700">
+                      {b.id === "t0" ? "Exonéré" : formatEur(loc.baseMinimumBrute)}
+                    </td>
+                    <td class="py-2.5 px-3 text-right tabular-nums font-bold text-slate-950">
+                      {formatEur(loc.cfeHorsFrais)}
+                    </td>
+                    <td class="py-2.5 px-3 text-right tabular-nums text-slate-600">
+                      {formatEur(locY2.cfeHorsFrais)}
+                    </td>
+                    <td class="py-2.5 px-3 text-right tabular-nums text-emerald-800 font-semibold">
+                      {formatEur(par.cfeHorsFrais)}
+                    </td>
+                    <td
+                      class:list={[
+                        "py-2.5 px-3 text-right tabular-nums font-semibold",
+                        diff !== null && diff > 0 ? "text-emerald-800" : "text-slate-500",
+                      ]}
+                    >
+                      {diff === null ? "N/D" : diff > 0 ? `-${formatEur(diff)}` : `${formatEur(Math.abs(diff))}`}
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Same Department Internal Linking -->
+    {
+      sameDeptSiblings.length > 0 && deptInfo && (
+        <section class="surface-card p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-950">
+              Autres villes du département {deptInfo.name} ({deptInfo.code})
+            </h2>
+            <a href={`/departement/${deptInfo.code}-${deptInfo.slug}/`} class="text-xs font-semibold text-emerald-800 hover:underline">
+              Voir les {deptInfo.communesCount} communes du {deptInfo.code} →
+            </a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {sameDeptSiblings.map((sib) => (
+              <a
+                href={`/cfe/${sib.slug}-${sib.code_insee}/`}
+                class="rounded-lg border border-slate-200 px-3 py-2.5 hover:border-slate-900 transition-colors"
+              >
+                <span class="block text-sm font-semibold text-slate-900 truncate">{sib.commune}</span>
+                <span class="text-xs text-slate-500 tabular-nums">
+                  {sib.cfe_t3 !== null ? `CFE T3 : ${formatEur(sib.cfe_t3)}` : "Barème partiel"}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- FAQ -->
+    <section class="surface-card p-5 sm:p-6 space-y-3">
+      <h2 class="text-lg font-bold text-slate-950">Questions fréquentes — CFE {commune.commune}</h2>
+      <div class="divide-y divide-slate-200">
+        {
+          faqItems.map((item, idx) => (
+            <details class="py-3" open={idx === 0}>
+              <summary class="cursor-pointer font-semibold text-sm text-slate-950">{item.q}</summary>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>
