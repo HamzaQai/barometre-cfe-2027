@@ -93,8 +93,8 @@
                                                        "category":  "domiciliation",
                                                        "tagline":  "Paris 2e / 8e — Guichet unique création, transfert \u0026 siège",
                                                        "direct_url":  "https://www.legalplace.fr/domiciliation-entreprise/",
-                                                       "affiliate_url":  "",
-                                                       "is_affiliate":  false,
+                                                       "affiliate_url":  "https://www.legalplace.fr/domiciliation-entreprise/?utm_source=affilae\u0026utm_medium=partner\u0026utm_campaign=Barom%C3%A8tre%20CFE\u0026ae=1986",
+                                                       "is_affiliate":  true,
                                                        "subid_param":  "utm_campaign",
                                                        "allowed_hosts":  [
                                                                              "legalplace.fr",
@@ -145,8 +145,8 @@
                                          "category":  "juridique",
                                          "tagline":  "Création SASU/EURL ou transfert de siège social en ligne",
                                          "direct_url":  "https://www.legalplace.fr/transfert-siege-social/",
-                                         "affiliate_url":  "",
-                                         "is_affiliate":  false,
+                                         "affiliate_url":  "https://www.legalplace.fr/transfert-siege-social/?utm_source=affilae\u0026utm_medium=partner\u0026utm_campaign=Barom%C3%A8tre%20CFE\u0026ae=1986",
+                                         "is_affiliate":  true,
                                          "subid_param":  "utm_campaign",
                                          "allowed_hosts":  [
                                                                "legalplace.fr",
