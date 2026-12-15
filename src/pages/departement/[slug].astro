@@ -131,7 +131,7 @@ const jsonLd = {
                     data-search={`${c.n} ${c.cp} ${c.i}`.toLowerCase()}
                   >
                     <td class="py-2 px-4 font-medium text-slate-950">
-                      <a href={`/cfe/${c.s}-${c.i}/`} class="hover:text-emerald-800 hover:underline">
+                      <a href={c.top === 1 ? `/cfe/${c.s}-${c.i}/` : `/?insee=${c.i}`} class="hover:text-emerald-800 hover:underline">
                         {c.n}
                       </a>
                       {primaryCp && <span class="text-xs font-mono text-slate-500 ml-1.5 tabular-nums">{primaryCp}</span>}

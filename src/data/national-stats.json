@@ -1,6 +1,6 @@
 {
   "millesime": 2025,
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "source": "DGFiP — REI 2025 (Licence Ouverte 2.0 Etalab, data.gouv.fr)",
   "datasetId": "6aa94b9e5ddd8c00a2b4ab15",
   "reiDatasetId": "6657c57abbefc8869c7c6364",
@@ -11,7 +11,7 @@
   "aucunTauxCount": 93,
   "totalDepartments": 101,
   "totalPopulation": 68333610,
-  "top1000PopulationSharePct": 50.4,
+  "top1000PopulationSharePct": 76.4,
   "searchIndexGzipBytes": 328339,
   "parisRef": {
     "code_insee": "75056",

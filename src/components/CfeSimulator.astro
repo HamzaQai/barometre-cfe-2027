@@ -625,6 +625,7 @@ const parisPctWidth = Math.max(8, Math.round((initialParisCfe / barMax) * 100));
               raw.st === "ok" && Array.isArray(raw.b) && typeof raw.t === "number"
                 ? Math.round((raw.b[2] * raw.t) / 100)
                 : null,
+            is_top: raw.top === 1,
           };
         }
         deptCache.set(dept, mapped);
@@ -831,8 +832,13 @@ const parisPctWidth = Math.max(8, Math.round((initialParisCfe / barMax) * 100));
       legalTextEl.textContent = v.legalNote;
       inseeTipEl.classList.toggle("hidden", !v.showInseeFreeTip);
 
-      communeLinkEl.href = `/cfe/${currentCommune.slug}-${currentCommune.code_insee}/`;
-      communeLinkEl.textContent = `Fiche complète ${currentCommune.commune} →`;
+      const hasStaticPage = currentCommune.is_top !== false;
+      communeLinkEl.href = hasStaticPage
+        ? `/cfe/${currentCommune.slug}-${currentCommune.code_insee}/`
+        : `/?insee=${encodeURIComponent(currentCommune.code_insee)}`;
+      communeLinkEl.textContent = hasStaticPage
+        ? `Fiche complète ${currentCommune.commune} →`
+        : `Lien direct ${currentCommune.commune} →`;
 
       // Update contextual legal links insee attribute
       root.querySelectorAll<HTMLAnchorElement>("a[data-out-insee]").forEach((a) => {

@@ -3,7 +3,7 @@
   "url": "https://barometre-cfe.com/api/cfe-top-villes.json",
   "license": "Licence Ouverte 2.0 (Etalab) — Données sources DGFiP REI 2025",
   "millesime": 2025,
-  "generated_at": "2026-12-14",
+  "generated_at": "2026-12-15",
   "paris_reference": {
     "code_insee": "75056",
     "commune": "Paris",

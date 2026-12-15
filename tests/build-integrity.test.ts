@@ -20,32 +20,33 @@ function walkFiles(dir: string): string[] {
 }
 
 describe.skipIf(!HAS_DIST)("Production Build Integrity & Cloudflare Pages Limits (dist/)", () => {
-  it("stays strictly below 1,500 static files (well under Cloudflare 20,000 limit)", () => {
+  it("stays strictly below 6,000 static files (well under Cloudflare 20,000 limit)", () => {
     const files = walkFiles(DIST_DIR);
-    expect(files.length).toBeGreaterThan(1100);
-    expect(files.length).toBeLessThan(1500);
+    expect(files.length).toBeGreaterThan(5100);
+    expect(files.length).toBeLessThan(6000);
   });
 
-  it("includes proper CSP & /embed frame-ancestors * override in _headers", () => {
+  it("includes proper CSP, /embed frame-ancestors * override, and _routes.json Worker guard", () => {
     const headers = fs.readFileSync(path.join(DIST_DIR, "_headers"), "utf-8");
     expect(headers).toContain("font-src 'self' data:");
     expect(headers).toContain("/embed\n  ! X-Frame-Options");
     expect(headers).toContain("frame-ancestors *;");
+
+    const routesJson = JSON.parse(fs.readFileSync(path.join(DIST_DIR, "_routes.json"), "utf-8"));
+    expect(routesJson.version).toBe(1);
+    expect(routesJson.include).toEqual(["/go/*", "/api/out"]);
   });
 
-  it("generates all sitemaps covering all ~34,905 communes, RSS, Open Data JSON, and llms.txt", () => {
+  it("generates sitemaps covering the 5,000 pure-static communes, RSS, Open Data JSON, and llms.txt", () => {
     const smIndex = fs.readFileSync(path.join(DIST_DIR, "sitemap-index.xml"), "utf-8");
     expect(smIndex).toContain("sitemap-core.xml");
     expect(smIndex).toContain("sitemap-departements.xml");
     expect(smIndex).toContain("sitemap-communes-1.xml");
-    expect(smIndex).toContain("sitemap-communes-5.xml");
+    expect(smIndex).not.toContain("sitemap-communes-2.xml");
 
-    let totalCommuneUrls = 0;
-    for (let i = 1; i <= 5; i++) {
-      const xml = fs.readFileSync(path.join(DIST_DIR, `sitemap-communes-${i}.xml`), "utf-8");
-      totalCommuneUrls += (xml.match(/<url>/g) || []).length;
-    }
-    expect(totalCommuneUrls).toBeGreaterThanOrEqual(34_900);
+    const xml = fs.readFileSync(path.join(DIST_DIR, "sitemap-communes-1.xml"), "utf-8");
+    const totalCommuneUrls = (xml.match(/<url>/g) || []).length;
+    expect(totalCommuneUrls).toBe(5000);
 
     expect(fs.existsSync(path.join(DIST_DIR, "feed.xml"))).toBe(true);
     expect(fs.existsSync(path.join(DIST_DIR, "llms.txt"))).toBe(true);

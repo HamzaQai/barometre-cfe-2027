@@ -7,10 +7,6 @@ import {
   resolveProviderRedirect,
 } from "../functions/go/[provider].js";
 import { onRequestGet as outGet, onRequestPost as outPost } from "../functions/api/out.js";
-import {
-  onRequestGet as cfeGet,
-  parseCommuneSlug,
-} from "../functions/cfe/[slug].js";
 import affiliatesConfig from "../config/affiliates.json";
 
 describe("Security: /go/[provider] Strict Allowlist & 404", () => {
@@ -123,122 +119,21 @@ describe("Zero-Cookie Outbound Beacon /api/out", () => {
   });
 });
 
-describe("Edge SSR /cfe/[slug] for 34,000 Rural Communes", () => {
-  const shard01Path = path.resolve(process.cwd(), "public/data/dept/01.json");
-  const shard01 = JSON.parse(fs.readFileSync(shard01Path, "utf-8"));
-
-  it("parses valid mainland, Corsica, and DOM-TOM slugs and rejects invalid ones", () => {
-    expect(parseCommuneSlug("l-abergement-clemenciat-01001")).toEqual({
-      slugPart: "l-abergement-clemenciat",
-      insee: "01001",
-      dept: "01",
-    });
-    expect(parseCommuneSlug("ajaccio-2a004")).toEqual({
-      slugPart: "ajaccio",
-      insee: "2A004",
-      dept: "2A",
-    });
-    expect(parseCommuneSlug("saint-denis-97411")).toEqual({
-      slugPart: "saint-denis",
-      insee: "97411",
-      dept: "974",
-    });
-    expect(parseCommuneSlug("not-a-valid-slug")).toBeNull();
-  });
-
-  it("renders full HTML 200 with canonical, JSON-LD and Cache-Control for rural commune 01001", async () => {
-    const resp = await cfeGet({
-      params: { slug: "l-abergement-clemenciat-01001" },
-      request: new Request("https://barometre-cfe.com/cfe/l-abergement-clemenciat-01001/"),
-      next: async () => new Response("Not Found", { status: 404 }),
-      env: {
-        ASSETS: {
-          fetch: async () =>
-            new Response(JSON.stringify(shard01), {
-              status: 200,
-              headers: { "Content-Type": "application/json" },
-            }),
-        },
-      },
-    });
-
-    expect(resp.status).toBe(200);
-    expect(resp.headers.get("Cache-Control")).toContain("max-age=86400");
-    expect(resp.headers.get("Content-Security-Policy")).toContain("script-src 'self'");
-    expect(resp.headers.get("X-Frame-Options")).toBe("DENY");
-    const html = await resp.text();
-    expect(html).toContain('<link rel="canonical" href="https://barometre-cfe.com/cfe/l-abergement-clemenciat-01001/" />');
-    expect(html).toContain("FAQPage");
-    expect(html).toContain("L&#39;Abergement-Clémenciat");
-    expect(html).not.toContain("NaN");
-  });
-
-  it("returns 301 when trailing slash is missing and 503 on upstream shard 500 error", async () => {
-    const noSlashResp = await cfeGet({
-      params: { slug: "l-abergement-clemenciat-01001" },
-      request: new Request("https://barometre-cfe.com/cfe/l-abergement-clemenciat-01001"),
-      next: async () => new Response("Not Found", { status: 404 }),
-      env: {
-        ASSETS: {
-          fetch: async () => new Response(JSON.stringify(shard01), { status: 200 }),
-        },
-      },
-    });
-    expect(noSlashResp.status).toBe(301);
-    expect(noSlashResp.headers.get("Location")).toBe(
-      "https://barometre-cfe.com/cfe/l-abergement-clemenciat-01001/",
+describe("Cloudflare Pages Functions Routing Guard (_routes.json)", () => {
+  it("restricts Pages Functions strictly to /go/* and /api/out with zero /cfe/* Worker overhead", () => {
+    const routesCfg = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), "public/_routes.json"), "utf-8"),
     );
-
-    const errResp = await cfeGet({
-      params: { slug: "l-abergement-clemenciat-01001" },
-      request: new Request("https://barometre-cfe.com/cfe/l-abergement-clemenciat-01001/"),
-      next: async () => new Response("Not Found", { status: 404 }),
-      env: {
-        ASSETS: {
-          fetch: async () => new Response("Internal Error", { status: 500 }),
-        },
-      },
-    });
-    expect(errResp.status).toBe(503);
-    expect(errResp.headers.get("Cache-Control")).toBe("no-store");
-  });
-
-  it("returns 301 redirect if slug prefix mismatches canonical commune name", async () => {
-    const resp = await cfeGet({
-      params: { slug: "mauvais-nom-01001" },
-      request: new Request("https://barometre-cfe.com/cfe/mauvais-nom-01001/"),
-      next: async () => new Response("Not Found", { status: 404 }),
-      env: {
-        ASSETS: {
-          fetch: async () => new Response(JSON.stringify(shard01), { status: 200 }),
-        },
-      },
-    });
-    expect(resp.status).toBe(301);
-    expect(resp.headers.get("Location")).toBe(
-      "https://barometre-cfe.com/cfe/l-abergement-clemenciat-01001/",
-    );
-  });
-
-  it("returns strict 404 for nonexistent INSEE code", async () => {
-    const resp = await cfeGet({
-      params: { slug: "ville-imaginaire-01999" },
-      request: new Request("https://barometre-cfe.com/cfe/ville-imaginaire-01999/"),
-      next: async () => new Response("Not Found", { status: 404 }),
-      env: {
-        ASSETS: {
-          fetch: async () => new Response(JSON.stringify(shard01), { status: 200 }),
-        },
-      },
-    });
-    expect(resp.status).toBe(404);
+    expect(routesCfg.version).toBe(1);
+    expect(routesCfg.include).toEqual(["/go/*", "/api/out"]);
+    expect(routesCfg.include).not.toContain("/cfe/*");
+    expect(fs.existsSync(path.resolve(process.cwd(), "functions/cfe/[slug].js"))).toBe(false);
   });
 
   it("has zero Wrangler-3-incompatible `with { type: \"json\" }` syntax in functions/", () => {
     const fnFiles = [
       "functions/go/[provider].js",
       "functions/api/out.js",
-      "functions/cfe/[slug].js",
     ];
     for (const rel of fnFiles) {
       const content = fs.readFileSync(path.resolve(process.cwd(), rel), "utf-8");

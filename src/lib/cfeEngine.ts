@@ -18,6 +18,7 @@ export interface CommuneRecord {
   bases: number[] | null; // length 6 [t1..t6]
   etat: "ok" | "base_non_diffusee" | "aucun_taux";
   cfe_t3: number | null;
+  is_top?: boolean;
 }
 
 export interface CaBracketMeta {

@@ -34,7 +34,7 @@ DEPT_SHARDS_DIR = PUBLIC_DATA_DIR / "dept"
 SRC_DATA_DIR = ROOT / "src" / "data"
 PUBLIC_API_DIR = ROOT / "public" / "api"
 
-TOP_COMMUNES_LIMIT = 1000
+TOP_COMMUNES_LIMIT = 5000
 
 DEPT_NAMES: dict[str, tuple[str, str]] = {
     "01": ("Ain", "Auvergne-Rhône-Alpes"),
@@ -510,8 +510,8 @@ def build_datasets(force_refresh: bool = False) -> None:
         json.dumps(departements_summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # Write src/data/sitemap-communes.json (compact [slug, insee] pairs for non-top communes too)
-    sitemap_all = [[c["slug"], c["code_insee"]] for c in sorted_by_pop]
+    # Write src/data/sitemap-communes.json (only pre-rendered Top 5,000 static communes so bots trigger 0 Workers)
+    sitemap_all = [[c["slug"], c["code_insee"]] for c in top_communes]
     (SRC_DATA_DIR / "sitemap-communes.json").write_text(
         json.dumps(sitemap_all, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
