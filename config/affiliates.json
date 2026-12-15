@@ -38,8 +38,8 @@
                                              "category":  "domiciliation",
                                              "tagline":  "Paris 12e / 1er / 8e / 17e — Réexpédition mensuelle incluse",
                                              "direct_url":  "https://www.lestricolores.fr/domiciliation-entreprise-paris",
-                                             "affiliate_url":  "",
-                                             "is_affiliate":  false,
+                                             "affiliate_url":  "https://www.lestricolores.fr/?ae=427",
+                                             "is_affiliate":  true,
                                              "subid_param":  "af",
                                              "allowed_hosts":  [
                                                                    "lestricolores.fr",

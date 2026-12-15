@@ -37,14 +37,26 @@ describe("Security: /go/[provider] Strict Allowlist & 404", () => {
   });
 
   it("redirects known non-affiliated provider directly to verified HTTPS official URL", async () => {
-    const resp = await goGet({
-      params: { provider: "les-tricolores" },
-      request: new Request("https://barometre-cfe.com/go/les-tricolores?p=home&insee=33063"),
-    });
-    expect(resp.status).toBe(302);
-    expect(resp.headers.get("Location")).toBe(
-      "https://www.lestricolores.fr/domiciliation-entreprise-paris",
+    const nonAffCfg = structuredClone(affiliatesConfig);
+    nonAffCfg.providers["les-tricolores"].is_affiliate = false;
+    nonAffCfg.providers["les-tricolores"].affiliate_url = "";
+    const directRes = resolveProviderRedirect(
+      "les-tricolores",
+      new URL("https://barometre-cfe.com/go/les-tricolores?p=home&insee=33063"),
+      nonAffCfg,
     );
+    expect(directRes.status).toBe(302);
+    expect(directRes.location).toBe("https://www.lestricolores.fr/domiciliation-entreprise-paris");
+
+    const nonAff = Object.values(affiliatesConfig.providers).find((p) => !p.is_affiliate);
+    if (nonAff) {
+      const resp = await goGet({
+        params: { provider: nonAff.id },
+        request: new Request(`https://barometre-cfe.com/go/${nonAff.id}?p=home&insee=33063`),
+      });
+      expect(resp.status).toBe(302);
+      expect(resp.headers.get("Location")).toBe(nonAff.direct_url);
+    }
   });
 
   it("injects SubID when is_affiliate is true on allowlisted host", () => {
