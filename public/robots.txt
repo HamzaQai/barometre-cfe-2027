@@ -5,14 +5,22 @@ Disallow: /api/out
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /go/
+Disallow: /api/out
 
 User-agent: GPTBot
 Allow: /
+Disallow: /go/
+Disallow: /api/out
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /go/
+Disallow: /api/out
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /go/
+Disallow: /api/out
 
 Sitemap: https://barometre-cfe.com/sitemap-index.xml

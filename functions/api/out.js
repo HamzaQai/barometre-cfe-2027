@@ -1,5 +1,5 @@
 import affiliatesConfig from "../../config/affiliates.json";
-import { sanitizePlacement } from "../go/[provider].js";
+import { isBotOrQaRequest, sanitizePlacement } from "../go/[provider].js";
 
 const SAFE_INSEE_RE = /^(?:[0-9]{5}|2[AB][0-9]{3})$/i;
 
@@ -31,9 +31,11 @@ export async function onRequestPost(context) {
   const placement = sanitizePlacement(payload?.placement);
   const rawInsee = String(payload?.insee || "").toUpperCase().trim();
   const insee = SAFE_INSEE_RE.test(rawInsee) ? rawInsee : "none";
+  const reqUrl = new URL(context.request.url);
+  const botOrQa = isBotOrQaRequest(context.request, reqUrl);
 
   // Zero cookie, zero IP, zero PII — aggregate anonymous counter only if Workers Analytics Engine is bound
-  if (context.env?.CLICK_METRICS?.writeDataPoint) {
+  if (!botOrQa && context.env?.CLICK_METRICS?.writeDataPoint) {
     context.env.CLICK_METRICS.writeDataPoint({
       blobs: [provider, placement, insee],
       doubles: [1],
@@ -41,12 +43,17 @@ export async function onRequestPost(context) {
     });
   }
 
+  const headers = {
+    "Cache-Control": "no-store",
+    "X-Robots-Tag": "noindex, nofollow",
+  };
+  if (botOrQa) {
+    headers["X-Click-Filtered"] = "bot-or-qa";
+  }
+
   return new Response(null, {
     status: 204,
-    headers: {
-      "Cache-Control": "no-store",
-      "X-Robots-Tag": "noindex, nofollow",
-    },
+    headers,
   });
 }
 

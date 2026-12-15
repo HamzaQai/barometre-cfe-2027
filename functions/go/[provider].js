@@ -3,6 +3,17 @@ import affiliatesConfig from "../../config/affiliates.json";
 const SAFE_SLUG_RE = /^[a-z0-9-]{2,48}$/;
 const SAFE_INSEE_RE = /^(?:[0-9]{5}|2[AB][0-9]{3})$/i;
 const SAFE_PARAM_RE = /^[a-z0-9_-]{2,24}$/i;
+const BOT_UA_RE = /bot|crawl|spider|slurp|bingpreview|headlesschrome|playwright|puppeteer|lighthouse|curl|wget|python-requests|httpx|aiohttp|go-http-client|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|telegrambot|uptimerobot|ahrefs|semrush|mj12|bytespider/i;
+
+export function isBotOrQaRequest(request, urlObj) {
+  if (!request) return false;
+  const method = String(request.method || "GET").toUpperCase();
+  if (method === "HEAD") return true;
+  if (urlObj?.searchParams?.get("qa") === "1") return true;
+  const ua = request.headers?.get?.("user-agent") || "";
+  if (!ua) return false;
+  return BOT_UA_RE.test(ua);
+}
 
 // Closed taxonomy of legitimate placements emitted by Baromètre CFE (prevents PII leakage into SubIDs)
 const ALLOWED_PLACEMENTS = new Set([
@@ -76,7 +87,7 @@ export function resolveSubIdParam(hostname, configuredParam) {
   return SAFE_PARAM_RE.test(clean) ? clean : "utm_campaign";
 }
 
-export function resolveProviderRedirect(providerSlug, urlObj, config = affiliatesConfig) {
+export function resolveProviderRedirect(providerSlug, urlObj, config = affiliatesConfig, options = {}) {
   const slug = String(providerSlug || "").toLowerCase().trim();
   if (!SAFE_SLUG_RE.test(slug)) {
     return { status: 404, location: null, isAffiliate: false };
@@ -92,6 +103,7 @@ export function resolveProviderRedirect(providerSlug, urlObj, config = affiliate
   }
 
   const isAffiliate =
+    !options.forceDirect &&
     entry.is_affiliate === true &&
     typeof entry.affiliate_url === "string" &&
     entry.affiliate_url.trim().length > 0;
@@ -137,7 +149,8 @@ export function resolveProviderRedirect(providerSlug, urlObj, config = affiliate
 export async function onRequestGet(context) {
   const slug = context.params?.provider;
   const reqUrl = new URL(context.request.url);
-  const result = resolveProviderRedirect(slug, reqUrl, affiliatesConfig);
+  const botOrQa = isBotOrQaRequest(context.request, reqUrl);
+  const result = resolveProviderRedirect(slug, reqUrl, affiliatesConfig, { forceDirect: botOrQa });
 
   if (result.status !== 302 || !result.location) {
     return new Response("Partenaire introuvable", {
@@ -150,13 +163,20 @@ export async function onRequestGet(context) {
     });
   }
 
+  const headers = {
+    Location: result.location,
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer-when-downgrade",
+    "X-Robots-Tag": "noindex, nofollow",
+  };
+  if (botOrQa) {
+    headers["X-Click-Filtered"] = "bot-or-qa";
+  }
+
   return new Response(null, {
     status: 302,
-    headers: {
-      Location: result.location,
-      "Cache-Control": "no-store",
-      "Referrer-Policy": "no-referrer-when-downgrade",
-      "X-Robots-Tag": "noindex, nofollow",
-    },
+    headers,
   });
 }
+
+export const onRequestHead = onRequestGet;

@@ -154,3 +154,51 @@ describe("Cloudflare Pages Functions Routing Guard (_routes.json)", () => {
     }
   });
 });
+
+describe("Anti-Bot & QA Click Bypass (/go/* & /api/out)", () => {
+  it("strips affiliate tracking and marks X-Click-Filtered for bots, HeadlessChrome, HEAD, and ?qa=1", async () => {
+    for (const [label, req] of [
+      ["HeadlessChrome", new Request("https://barometre-cfe.com/go/les-tricolores?p=home_hero", { headers: { "User-Agent": "Mozilla/5.0 HeadlessChrome/131.0.0.0" } })],
+      ["Googlebot", new Request("https://barometre-cfe.com/go/les-tricolores?p=home_hero", { headers: { "User-Agent": "Googlebot/2.1 (+http://www.google.com/bot.html)" } })],
+      ["qa=1", new Request("https://barometre-cfe.com/go/les-tricolores?p=home_hero&qa=1", { headers: { "User-Agent": "Mozilla/5.0 Chrome/131.0.0.0" } })],
+      ["HEAD", new Request("https://barometre-cfe.com/go/les-tricolores?p=home_hero", { method: "HEAD", headers: { "User-Agent": "Mozilla/5.0 Chrome/131.0.0.0" } })],
+    ]) {
+      const resp = await goGet({ params: { provider: "les-tricolores" }, request: req });
+      expect(resp.status, String(label)).toBe(302);
+      expect(resp.headers.get("X-Click-Filtered"), String(label)).toBe("bot-or-qa");
+      expect(resp.headers.get("Location"), String(label)).toBe("https://www.lestricolores.fr/domiciliation-entreprise-paris");
+      expect(resp.headers.get("Location"), String(label)).not.toContain("ae=427");
+    }
+  });
+
+  it("keeps affiliate tracking for standard human browsers and skips CLICK_METRICS for bot /api/out", async () => {
+    const humanResp = await goGet({
+      params: { provider: "les-tricolores" },
+      request: new Request("https://barometre-cfe.com/go/les-tricolores?p=home_hero", {
+        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36" },
+      }),
+    });
+    expect(humanResp.status).toBe(302);
+    expect(humanResp.headers.get("X-Click-Filtered")).toBeNull();
+    expect(humanResp.headers.get("Location")).toContain("ae=427");
+
+    let metricsWrites = 0;
+    const botOutResp = await outPost({
+      request: new Request("https://barometre-cfe.com/api/out", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "User-Agent": "Playwright/1.49.0" },
+        body: JSON.stringify({ provider: "les-tricolores", placement: "home_hero", insee: "33063" }),
+      }),
+      env: { CLICK_METRICS: { writeDataPoint: () => { metricsWrites++; } } },
+    });
+    expect(botOutResp.status).toBe(204);
+    expect(botOutResp.headers.get("X-Click-Filtered")).toBe("bot-or-qa");
+    expect(metricsWrites).toBe(0);
+  });
+
+  it("disallows /go/ and /api/out in robots.txt across AI crawlers", () => {
+    const robots = fs.readFileSync(path.resolve(process.cwd(), "public/robots.txt"), "utf-8");
+    expect(robots).toContain("Disallow: /go/");
+    expect(robots).toContain("Disallow: /api/out");
+  });
+});
