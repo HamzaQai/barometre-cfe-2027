@@ -111,7 +111,32 @@ const jsonLd = {
       </div>
 
       <div class="surface-card overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Stacked Cards (< md, zero horizontal table scroll) -->
+        <div class="divide-y divide-slate-100 md:hidden">
+          {
+            nationalStats.top50LargeCitiesByCfeDesc.slice(0, 12).map((city) => (
+              <a
+                href={`/cfe/${city.slug}-${city.code_insee}/`}
+                class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50"
+              >
+                <div class="min-w-0">
+                  <p class="font-semibold text-sm text-slate-950 truncate">
+                    {city.commune} <span class="text-xs font-normal text-slate-500">({city.dept})</span>
+                  </p>
+                  <p class="text-xs text-slate-600 tabular-nums mt-0.5">
+                    CFE T3 : <strong class="text-slate-900">{formatEur(city.cfe_t3)}</strong> · taux {formatPct(city.taux)}
+                  </p>
+                </div>
+                <span class="shrink-0 text-right tabular-nums text-xs font-semibold text-emerald-800 whitespace-nowrap">
+                  +{formatEur(city.diff_paris_t3)}/an →
+                </span>
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- Desktop Data Table (md+) -->
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">

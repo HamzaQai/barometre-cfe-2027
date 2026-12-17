@@ -40,7 +40,7 @@
       "direct_url": "https://www.lestricolores.fr/domiciliation-entreprise-paris",
       "affiliate_url": "https://www.lestricolores.fr/?ae=427",
       "is_affiliate": true,
-      "subid_param": "af",
+      "subid_param": "utm_content",
       "allowed_hosts": [
         "lestricolores.fr",
         "www.lestricolores.fr",
@@ -93,9 +93,9 @@
       "category": "domiciliation",
       "tagline": "Paris 2e / 8e — Guichet unique création, transfert & siège",
       "direct_url": "https://www.legalplace.fr/domiciliation-entreprise/",
-      "affiliate_url": "https://www.legalplace.fr/domiciliation-entreprise/?utm_source=affilae&utm_medium=partner&utm_campaign=Barom%C3%A8tre%20CFE&ae=1986",
+      "affiliate_url": "https://www.legalplace.fr/domiciliation-entreprise/?utm_source=affilae&utm_medium=partner&utm_campaign=barometre-cfe&ae=1986",
       "is_affiliate": true,
-      "subid_param": "utm_campaign",
+      "subid_param": "utm_content",
       "allowed_hosts": [
         "legalplace.fr",
         "www.legalplace.fr"
@@ -145,9 +145,9 @@
       "category": "juridique",
       "tagline": "Création SASU/EURL ou transfert de siège social en ligne",
       "direct_url": "https://www.legalplace.fr/transfert-siege-social/",
-      "affiliate_url": "https://www.legalplace.fr/transfert-siege-social/?utm_source=affilae&utm_medium=partner&utm_campaign=Barom%C3%A8tre%20CFE&ae=1986",
+      "affiliate_url": "https://www.legalplace.fr/transfert-siege-social/?utm_source=affilae&utm_medium=partner&utm_campaign=barometre-cfe&ae=1986",
       "is_affiliate": true,
-      "subid_param": "utm_campaign",
+      "subid_param": "utm_content",
       "allowed_hosts": [
         "legalplace.fr",
         "www.legalplace.fr"
@@ -248,9 +248,9 @@
       "category": "compte_pro",
       "tagline": "Facturation & déclarations URSSAF pour micro-entrepreneurs",
       "direct_url": "https://www.abby.fr/",
-      "affiliate_url": "https://lb.affilae.com/r/?p=620239042458145515dfbb22&af=1265&lp=https%3A%2F%2Fabby.fr%2F%3Futm_campaign%3Daffiliation%26utm_medium%3Dpartner%26utm_source%3DBarom%25C3%25A8tre%2520CFE",
+      "affiliate_url": "https://lb.affilae.com/r/?p=620239042458145515dfbb22&af=1265&lp=https%3A%2F%2Fabby.fr%2F%3Futm_campaign%3Daffiliation%26utm_medium%3Dpartner%26utm_source%3Dbarometre-cfe",
       "is_affiliate": true,
-      "subid_param": "af",
+      "subid_param": "utm_content",
       "allowed_hosts": [
         "abby.fr",
         "www.abby.fr",

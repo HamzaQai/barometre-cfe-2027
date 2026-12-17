@@ -33,7 +33,7 @@ describe("Security: /go/[provider] Strict Allowlist & 404", () => {
     expect(res.status).toBe(302);
     expect(res.placement).toBe("site");
     expect(res.location).not.toContain("0612345678");
-    expect(res.location).toContain("af=site_33063");
+    expect(res.location).toContain("utm_content=site_33063");
   });
 
   it("redirects known non-affiliated provider directly to verified HTTPS official URL", async () => {
@@ -70,10 +70,43 @@ describe("Security: /go/[provider] Strict Allowlist & 404", () => {
       customCfg,
     );
     expect(res.status).toBe(302);
-    expect(res.location).toContain("af=home_hero_33063");
+    expect(res.location).toContain("utm_content=home_hero_33063");
   });
 
-  it("blocks open-redirect, non-HTTPS, and subdomain spoofing attacks", () => {
+  it("uses clickref (never awc) for Awin URLs and propagates utm_content inside Affilae lp=", () => {
+    const customCfg = structuredClone(affiliatesConfig);
+    customCfg.providers["sedomicilier"].is_affiliate = true;
+    customCfg.providers["sedomicilier"].affiliate_url = "https://www.awin1.com/cread.php?awinmid=999&awinaffid=3189065";
+
+    const awinRes = resolveProviderRedirect(
+      "sedomicilier",
+      new URL("https://barometre-cfe.com/go/sedomicilier?p=home_hero&insee=33063"),
+      customCfg,
+    );
+    expect(awinRes.status).toBe(302);
+    expect(awinRes.location).toContain("clickref=home_hero_33063");
+    expect(awinRes.location).not.toContain("awc=");
+
+    const affilaeRes = resolveProviderRedirect(
+      "abby",
+      new URL("https://barometre-cfe.com/go/abby?p=home_hero&insee=33063"),
+      affiliatesConfig,
+    );
+    expect(affilaeRes.status).toBe(302);
+    expect(affilaeRes.location).toContain("af=1265");
+    expect(affilaeRes.location).toContain("utm_content%3Dhome_hero_33063");
+
+    const legalplaceRes = resolveProviderRedirect(
+      "legalplace-domiciliation",
+      new URL("https://barometre-cfe.com/go/legalplace-domiciliation?p=home_hero&insee=33063"),
+      affiliatesConfig,
+    );
+    expect(legalplaceRes.status).toBe(302);
+    expect(legalplaceRes.location).toContain("utm_content=home_hero_33063");
+    expect(legalplaceRes.location).toContain("utm_campaign=barometre-cfe");
+  });
+
+  it("blocks open-redirect, non-HTTPS, disallowed Affilae lp, and subdomain spoofing attacks", () => {
     const entry = affiliatesConfig.providers["les-tricolores"];
     expect(isAllowedDestinationHost("www.lestricolores.fr", entry, affiliatesConfig)).toBe(true);
     expect(isAllowedDestinationHost("track.awin1.com", entry, affiliatesConfig)).toBe(true);
@@ -98,6 +131,14 @@ describe("Security: /go/[provider] Strict Allowlist & 404", () => {
       poisonedCfg,
     );
     expect(blockedHttp.status).toBe(404);
+
+    poisonedCfg.providers["abby"].affiliate_url = "https://lb.affilae.com/r/?p=x&af=1265&lp=https%3A%2F%2Fevil.example%2Fphish";
+    const blockedLp = resolveProviderRedirect(
+      "abby",
+      new URL("https://barometre-cfe.com/go/abby?p=home_hero"),
+      poisonedCfg,
+    );
+    expect(blockedLp.status).toBe(404);
   });
 });
 

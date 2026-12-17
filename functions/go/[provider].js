@@ -78,7 +78,7 @@ export function isAllowedDestinationHost(hostname, entry, config = affiliatesCon
 
 export function resolveSubIdParam(hostname, configuredParam) {
   const host = String(hostname || "").toLowerCase();
-  if (host === "awin1.com" || host.endsWith(".awin1.com")) return "awc";
+  if (host === "awin1.com" || host.endsWith(".awin1.com")) return "clickref";
   if (host.endsWith(".sjv.io") || host.endsWith(".pxf.io") || host.endsWith(".impact.com")) {
     return "subId1";
   }
@@ -131,7 +131,23 @@ export function resolveProviderRedirect(providerSlug, urlObj, config = affiliate
   if (isAffiliate) {
     const paramName = resolveSubIdParam(targetUrl.hostname, entry.subid_param);
     const subIdVal = insee ? `${placement}_${insee}` : placement;
-    if (!targetUrl.searchParams.has(paramName)) {
+    const isAffilae =
+      targetUrl.hostname === "affilae.com" || targetUrl.hostname.endsWith(".affilae.com");
+    const lpRaw = targetUrl.searchParams.get("lp");
+
+    if (isAffilae && lpRaw) {
+      let lpUrl;
+      try {
+        lpUrl = new URL(lpRaw);
+      } catch {
+        return { status: 404, location: null, isAffiliate: false };
+      }
+      if (lpUrl.protocol !== "https:" || !isAllowedDestinationHost(lpUrl.hostname, entry, config)) {
+        return { status: 404, location: null, isAffiliate: false };
+      }
+      lpUrl.searchParams.set("utm_content", subIdVal);
+      targetUrl.searchParams.set("lp", lpUrl.toString());
+    } else if (!targetUrl.searchParams.has(paramName)) {
       targetUrl.searchParams.set(paramName, subIdVal);
     }
   }
