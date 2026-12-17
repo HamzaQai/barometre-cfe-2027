@@ -510,8 +510,12 @@ def build_datasets(force_refresh: bool = False) -> None:
         json.dumps(departements_summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # Write src/data/sitemap-communes.json (only pre-rendered Top 5,000 static communes so bots trigger 0 Workers)
-    sitemap_all = [[c["slug"], c["code_insee"]] for c in top_communes]
+    # Write src/data/sitemap-communes.json (strict crawl-budget whitelist: valid communes >= 20,000 hab)
+    sitemap_all = [
+        [c["slug"], c["code_insee"]]
+        for c in top_communes
+        if c["etat"] == "ok" and c["cfe_t3"] is not None and c["pop"] >= 20_000
+    ]
     (SRC_DATA_DIR / "sitemap-communes.json").write_text(
         json.dumps(sitemap_all, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )

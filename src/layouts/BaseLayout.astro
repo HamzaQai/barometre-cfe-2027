@@ -6,7 +6,7 @@ export interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
-  noindex?: boolean;
+  noindex?: boolean | "follow";
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   minimalChrome?: boolean;
 }
@@ -44,7 +44,8 @@ const navLinks = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex === "follow" && <meta name="robots" content="noindex, follow" />}
+    {noindex === true && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:site_name" content={SITE.fullName} />

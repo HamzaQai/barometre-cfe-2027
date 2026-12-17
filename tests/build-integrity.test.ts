@@ -37,7 +37,7 @@ describe.skipIf(!HAS_DIST)("Production Build Integrity & Cloudflare Pages Limits
     expect(routesJson.include).toEqual(["/go/*", "/api/out"]);
   });
 
-  it("generates sitemaps covering the 5,000 pure-static communes, RSS, Open Data JSON, and llms.txt", () => {
+  it("generates sitemaps covering high-intent eligible communes (>= 20k hab), RSS, Open Data JSON, and llms.txt", () => {
     const smIndex = fs.readFileSync(path.join(DIST_DIR, "sitemap-index.xml"), "utf-8");
     expect(smIndex).toContain("sitemap-core.xml");
     expect(smIndex).toContain("sitemap-departements.xml");
@@ -46,7 +46,12 @@ describe.skipIf(!HAS_DIST)("Production Build Integrity & Cloudflare Pages Limits
 
     const xml = fs.readFileSync(path.join(DIST_DIR, "sitemap-communes-1.xml"), "utf-8");
     const totalCommuneUrls = (xml.match(/<url>/g) || []).length;
-    expect(totalCommuneUrls).toBe(5000);
+    const expectedCommunes = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), "src/data/sitemap-communes.json"), "utf-8"),
+    );
+    expect(totalCommuneUrls).toBe(expectedCommunes.length);
+    expect(totalCommuneUrls).toBeGreaterThanOrEqual(450);
+    expect(totalCommuneUrls).toBeLessThanOrEqual(550);
 
     expect(fs.existsSync(path.join(DIST_DIR, "feed.xml"))).toBe(true);
     expect(fs.existsSync(path.join(DIST_DIR, "llms.txt"))).toBe(true);

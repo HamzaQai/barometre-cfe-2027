@@ -41,9 +41,13 @@ const description = isOk
   ? `Barème officiel CFE à ${commune.commune} (${commune.code_insee}) issu du REI 2025 DGFiP : taux ${formatPct(commune.taux)}, base minimum T3 ${formatEur(commune.bases?.[2])}, soit ${formatEur(cfeT3)}/an contre 69 €/an à Paris.`
   : `Consultez les données officielles DGFiP REI 2025 de CFE à ${commune.commune} (${commune.code_insee}) et comparez avec une domiciliation à Paris.`;
 
-const sameDeptSiblings = (topCommunes as CommuneRecord[])
-  .filter((c) => c.dept === commune.dept && c.code_insee !== commune.code_insee)
-  .slice(0, 8);
+const sameDeptSiblings = (() => {
+  const validInDept = (topCommunes as CommuneRecord[]).filter(
+    (c) => c.dept === commune.dept && c.code_insee !== commune.code_insee && c.etat === "ok" && c.cfe_t3 !== null,
+  );
+  const eligible = validInDept.filter((c) => c.pop >= 20_000);
+  return (eligible.length >= 4 ? eligible : validInDept).slice(0, 8);
+})();
 
 const faqItems = isOk
   ? [
@@ -112,6 +116,7 @@ const jsonLd = {
   title={title}
   description={description}
   canonicalPath={canonicalPath}
+  noindex={isOk ? false : "follow"}
   jsonLd={jsonLd}
 >
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-10">
@@ -224,7 +229,7 @@ const jsonLd = {
                         diff !== null && diff > 0 ? "text-emerald-800" : "text-slate-500",
                       ]}
                     >
-                      {diff === null ? "N/D" : diff > 0 ? `-${formatEur(diff)}` : `${formatEur(Math.abs(diff))}`}
+                      {diff === null ? "N/D" : diff > 0 ? `+${formatEur(diff)}` : `${formatEur(diff)}`}
                     </td>
                   </tr>
                 );
