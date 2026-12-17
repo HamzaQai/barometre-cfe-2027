@@ -1,0 +1,57 @@
+name: Weekly CFE Barometer Verification & IndexNow
+
+on:
+  schedule:
+    # Once per week (Monday 06:35 UTC -> ~4 runs/month, protecting Cloudflare Pages 500 builds/month quota)
+    - cron: "35 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-seo-bulletin
+  cancel-in-progress: false
+
+jobs:
+  verify-and-ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run full verification (Vitest + astro check + static build)
+        run: npm run verify
+
+      - name: Verify live Cloudflare Pages rollout before IndexNow ping
+        run: |
+          LIVE_OK=0
+          for i in $(seq 1 10); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://barometre-cfe.com/analyses/?cb=$(date +%s)" || echo "000")
+            if [ "$STATUS" = "200" ]; then
+              echo "Live site barometre-cfe.com/analyses/ returned HTTP 200 on attempt $i."
+              LIVE_OK=1
+              break
+            fi
+            sleep 6
+          done
+          if [ "$LIVE_OK" -ne 1 ]; then
+            echo "::warning::barometre-cfe.com did not respond HTTP 200 within 60s; proceeding with best-effort IndexNow."
+          fi
+
+      - name: Ping IndexNow (Bing, ChatGPT Search, Copilot, Perplexity)
+        run: |
+          OUT=$(node scripts/ping-indexnow.mjs --all-analyses --best-effort 2>&1)
+          echo "$OUT"
+          echo "### IndexNow Notification (barometre-cfe.com)" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`$OUT\`" >> "$GITHUB_STEP_SUMMARY"

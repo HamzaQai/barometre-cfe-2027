@@ -1,263 +1,266 @@
 {
-    "version":  "2026.1",
-    "disclosure":  "Certains liens peuvent être affiliés lorsqu\u0027un partenariat vérifié est actif (signalés par rel=\"sponsored\" et mention transparente conformément à l\u0027art. L111-7 du Code de la consommation). Les classements et calculs CFE reposent exclusivement sur les barèmes officiels DGFiP REI 2025 et les grilles tarifaires publiques HT.",
-    "allowed_host_suffixes":  [
-                                  ".awin1.com",
-                                  ".sjv.io",
-                                  ".pxf.io",
-                                  ".prf.hn",
-                                  ".affilae.com",
-                                  ".clk.tradedoubler.com",
-                                  ".firstpromoter.com",
-                                  ".partnerstack.com",
-                                  ".impact.com"
-                              ],
-    "categories":  {
-                       "domiciliation":  [
-                                             "les-tricolores",
-                                             "sedomicilier",
-                                             "legalplace-domiciliation",
-                                             "kandbaz"
-                                         ],
-                       "juridique":  [
-                                         "legalplace",
-                                         "legalstart",
-                                         "keobiz"
-                                     ],
-                       "compte_pro":  [
-                                          "qonto",
-                                          "shine",
-                                          "indy",
-                                          "abby"
-                                      ]
-                   },
-    "providers":  {
-                      "les-tricolores":  {
-                                             "id":  "les-tricolores",
-                                             "name":  "Les Tricolores",
-                                             "category":  "domiciliation",
-                                             "tagline":  "Paris 12e / 1er / 8e / 17e — Réexpédition mensuelle incluse",
-                                             "direct_url":  "https://www.lestricolores.fr/domiciliation-entreprise-paris",
-                                             "affiliate_url":  "https://www.lestricolores.fr/?ae=427",
-                                             "is_affiliate":  true,
-                                             "subid_param":  "af",
-                                             "allowed_hosts":  [
-                                                                   "lestricolores.fr",
-                                                                   "www.lestricolores.fr",
-                                                                   "app.lestricolores.fr",
-                                                                   "go.lestricolores.fr"
-                                                               ],
-                                             "pricing":  {
-                                                             "micro_scan_ht":  19.8,
-                                                             "societe_scan_ht":  19.8,
-                                                             "micro_reexp_ht":  19.8,
-                                                             "societe_reexp_ht":  19.8,
-                                                             "essentiel_ht":  14.9,
-                                                             "from_label":  "dès 14,90 € HT/mois",
-                                                             "scan_included_note":  "Réexpédition mensuelle incluse dès 14,90 € HT/mois · Scan quotidien + réexpédition à 19,80 € HT/mois",
-                                                             "agrement_prefecture":  true,
-                                                             "adresses_paris":  "Paris 1er, 8e, 12e, 17e",
-                                                             "engagement":  "3 mois minimum"
-                                                         }
-                                         },
-                      "sedomicilier":  {
-                                           "id":  "sedomicilier",
-                                           "name":  "SeDomicilier",
-                                           "category":  "domiciliation",
-                                           "tagline":  "Paris 8e / 1er / 17e — Scan courrier inclus dès l\u0027entrée",
-                                           "direct_url":  "https://www.sedomicilier.fr/domiciliation-entreprise/paris",
-                                           "affiliate_url":  "",
-                                           "is_affiliate":  false,
-                                           "subid_param":  "af",
-                                           "allowed_hosts":  [
-                                                                 "sedomicilier.fr",
-                                                                 "www.sedomicilier.fr",
-                                                                 "tracking.sedomicilier.fr"
-                                                             ],
-                                           "pricing":  {
-                                                           "micro_scan_ht":  16.0,
-                                                           "societe_scan_ht":  16.0,
-                                                           "micro_reexp_ht":  26.0,
-                                                           "societe_reexp_ht":  26.0,
-                                                           "essentiel_ht":  11.0,
-                                                           "from_label":  "dès 11 € à 16 € HT/mois",
-                                                           "scan_included_note":  "Scan courrier inclus (16 € HT/mois standard, dès 11 € HT/mois sur engagement 2–3 ans) · Réexpédition papier +10 € HT/mois",
-                                                           "agrement_prefecture":  true,
-                                                           "adresses_paris":  "Paris 1er, 8e Champs-Élysées, 17e",
-                                                           "engagement":  "Mensuel ou dégressif 1–3 ans"
-                                                       }
-                                       },
-                      "legalplace-domiciliation":  {
-                                                       "id":  "legalplace-domiciliation",
-                                                       "name":  "LegalPlace Domiciliation",
-                                                       "category":  "domiciliation",
-                                                       "tagline":  "Paris 2e / 8e — Guichet unique création, transfert \u0026 siège",
-                                                       "direct_url":  "https://www.legalplace.fr/domiciliation-entreprise/",
-                                                       "affiliate_url":  "https://www.legalplace.fr/domiciliation-entreprise/?utm_source=affilae\u0026utm_medium=partner\u0026utm_campaign=Barom%C3%A8tre%20CFE\u0026ae=1986",
-                                                       "is_affiliate":  true,
-                                                       "subid_param":  "utm_campaign",
-                                                       "allowed_hosts":  [
-                                                                             "legalplace.fr",
-                                                                             "www.legalplace.fr"
-                                                                         ],
-                                                       "pricing":  {
-                                                                       "micro_scan_ht":  17.0,
-                                                                       "societe_scan_ht":  24.0,
-                                                                       "micro_reexp_ht":  27.0,
-                                                                       "societe_reexp_ht":  34.0,
-                                                                       "essentiel_ht":  17.0,
-                                                                       "from_label":  "17 € (micro) à 24 € HT/mois (société)",
-                                                                       "scan_included_note":  "Scan quotidien inclus (17 € HT/mois micro/SCI en annuel, 24 € HT/mois société) · Réexpédition papier en option (+10 €)",
-                                                                       "agrement_prefecture":  true,
-                                                                       "adresses_paris":  "Paris 2e rue Vivienne, 8e rue François 1er",
-                                                                       "engagement":  "3 mois ou annuel"
-                                                                   }
-                                                   },
-                      "kandbaz":  {
-                                      "id":  "kandbaz",
-                                      "name":  "Kandbaz",
-                                      "category":  "domiciliation",
-                                      "tagline":  "Réseau 100+ adresses Paris \u0026 France + salles de réunion",
-                                      "direct_url":  "https://www.kandbaz.com/domiciliation-entreprise/paris/",
-                                      "affiliate_url":  "",
-                                      "is_affiliate":  false,
-                                      "subid_param":  "utm_campaign",
-                                      "allowed_hosts":  [
-                                                            "kandbaz.com",
-                                                            "www.kandbaz.com"
-                                                        ],
-                                      "pricing":  {
-                                                      "micro_scan_ht":  19.0,
-                                                      "societe_scan_ht":  24.0,
-                                                      "micro_reexp_ht":  34.0,
-                                                      "societe_reexp_ht":  39.0,
-                                                      "essentiel_ht":  19.0,
-                                                      "from_label":  "19 € (micro) à 24 € HT/mois (société)",
-                                                      "scan_included_note":  "Scan enveloppes inclus (19 € HT/mois micro, 24 € HT/mois société) · Réexpédition physique +15 € HT/mois · 100+ centres",
-                                                      "agrement_prefecture":  true,
-                                                      "adresses_paris":  "Paris 8e, 9e, 16e, 17e + 100+ villes",
-                                                      "engagement":  "3 mois minimum"
-                                                  }
-                                  },
-                      "legalplace":  {
-                                         "id":  "legalplace",
-                                         "name":  "LegalPlace",
-                                         "category":  "juridique",
-                                         "tagline":  "Création SASU/EURL ou transfert de siège social en ligne",
-                                         "direct_url":  "https://www.legalplace.fr/transfert-siege-social/",
-                                         "affiliate_url":  "https://www.legalplace.fr/transfert-siege-social/?utm_source=affilae\u0026utm_medium=partner\u0026utm_campaign=Barom%C3%A8tre%20CFE\u0026ae=1986",
-                                         "is_affiliate":  true,
-                                         "subid_param":  "utm_campaign",
-                                         "allowed_hosts":  [
-                                                               "legalplace.fr",
-                                                               "www.legalplace.fr"
-                                                           ],
-                                         "pricing":  {
-                                                         "from_label":  "dès 99 € HT hors frais de greffe/JAL"
-                                                     }
-                                     },
-                      "legalstart":  {
-                                         "id":  "legalstart",
-                                         "name":  "Legalstart",
-                                         "category":  "juridique",
-                                         "tagline":  "Formalités express transfert de siège \u0026 création de société",
-                                         "direct_url":  "https://www.legalstart.fr/modification-entreprise/transfert-siege-social/",
-                                         "affiliate_url":  "",
-                                         "is_affiliate":  false,
-                                         "subid_param":  "utm_campaign",
-                                         "allowed_hosts":  [
-                                                               "legalstart.fr",
-                                                               "www.legalstart.fr"
-                                                           ],
-                                         "pricing":  {
-                                                         "from_label":  "dès 99 € HT hors frais de greffe/JAL"
-                                                     }
-                                     },
-                      "keobiz":  {
-                                     "id":  "keobiz",
-                                     "name":  "Keobiz",
-                                     "category":  "juridique",
-                                     "tagline":  "Expert-comptable en ligne + création SASU/EURL accompagnée",
-                                     "direct_url":  "https://www.keobiz.fr/",
-                                     "affiliate_url":  "",
-                                     "is_affiliate":  false,
-                                     "subid_param":  "utm_campaign",
-                                     "allowed_hosts":  [
-                                                           "keobiz.fr",
-                                                           "www.keobiz.fr"
-                                                       ],
-                                     "pricing":  {
-                                                     "from_label":  "compta dès 79 € HT/mois"
-                                                 }
-                                 },
-                      "qonto":  {
-                                    "id":  "qonto",
-                                    "name":  "Qonto",
-                                    "category":  "compte_pro",
-                                    "tagline":  "Compte pro \u0026 dépôt de capital en ligne pour SASU/EURL et indépendants",
-                                    "direct_url":  "https://qonto.com/fr",
-                                    "affiliate_url":  "",
-                                    "is_affiliate":  false,
-                                    "subid_param":  "utm_campaign",
-                                    "allowed_hosts":  [
-                                                          "qonto.com",
-                                                          "www.qonto.com",
-                                                          "qonto.eu"
-                                                      ],
-                                    "pricing":  {
-                                                    "from_label":  "dès 9 € HT/mois"
-                                                }
-                                },
-                      "shine":  {
-                                    "id":  "shine",
-                                    "name":  "Shine",
-                                    "category":  "compte_pro",
-                                    "tagline":  "Compte pro + copilote administratif \u0026 fiscal indépendants",
-                                    "direct_url":  "https://www.shine.fr/",
-                                    "affiliate_url":  "",
-                                    "is_affiliate":  false,
-                                    "subid_param":  "utm_campaign",
-                                    "allowed_hosts":  [
-                                                          "shine.fr",
-                                                          "www.shine.fr"
-                                                      ],
-                                    "pricing":  {
-                                                    "from_label":  "dès 0 € à 9 € HT/mois"
-                                                }
-                                },
-                      "indy":  {
-                                   "id":  "indy",
-                                   "name":  "Indy",
-                                   "category":  "compte_pro",
-                                   "tagline":  "Compte pro gratuit + comptabilité automatisée (EI, SASU, EURL)",
-                                   "direct_url":  "https://www.indy.fr/",
-                                   "affiliate_url":  "",
-                                   "is_affiliate":  false,
-                                   "subid_param":  "utm_campaign",
-                                   "allowed_hosts":  [
-                                                         "indy.fr",
-                                                         "www.indy.fr"
-                                                     ],
-                                   "pricing":  {
-                                                   "from_label":  "compte pro 0 €/mois"
-                                               }
-                               },
-                      "abby":  {
-                                   "id":  "abby",
-                                   "name":  "Abby",
-                                   "category":  "compte_pro",
-                                   "tagline":  "Facturation \u0026 déclarations URSSAF pour micro-entrepreneurs",
-                                   "direct_url":  "https://www.abby.fr/",
-                                   "affiliate_url":  "",
-                                   "is_affiliate":  false,
-                                   "subid_param":  "utm_campaign",
-                                   "allowed_hosts":  [
-                                                         "abby.fr",
-                                                         "www.abby.fr"
-                                                     ],
-                                   "pricing":  {
-                                                   "from_label":  "dès 0 €/mois"
-                                               }
-                               }
-                  }
+  "version": "2026.1",
+  "disclosure": "Certains liens peuvent être affiliés lorsqu'un partenariat vérifié est actif (signalés par rel=\"sponsored\" et mention transparente conformément à l'art. L111-7 du Code de la consommation). Les classements et calculs CFE reposent exclusivement sur les barèmes officiels DGFiP REI 2025 et les grilles tarifaires publiques HT.",
+  "allowed_host_suffixes": [
+    ".awin1.com",
+    ".sjv.io",
+    ".pxf.io",
+    ".prf.hn",
+    ".affilae.com",
+    ".clk.tradedoubler.com",
+    ".firstpromoter.com",
+    ".partnerstack.com",
+    ".impact.com"
+  ],
+  "categories": {
+    "domiciliation": [
+      "les-tricolores",
+      "sedomicilier",
+      "legalplace-domiciliation",
+      "kandbaz"
+    ],
+    "juridique": [
+      "legalplace",
+      "legalstart",
+      "keobiz"
+    ],
+    "compte_pro": [
+      "qonto",
+      "shine",
+      "indy",
+      "abby"
+    ]
+  },
+  "providers": {
+    "les-tricolores": {
+      "id": "les-tricolores",
+      "name": "Les Tricolores",
+      "category": "domiciliation",
+      "tagline": "Paris 12e / 1er / 8e / 17e — Réexpédition mensuelle incluse",
+      "direct_url": "https://www.lestricolores.fr/domiciliation-entreprise-paris",
+      "affiliate_url": "https://www.lestricolores.fr/?ae=427",
+      "is_affiliate": true,
+      "subid_param": "af",
+      "allowed_hosts": [
+        "lestricolores.fr",
+        "www.lestricolores.fr",
+        "app.lestricolores.fr",
+        "go.lestricolores.fr"
+      ],
+      "pricing": {
+        "micro_scan_ht": 19.8,
+        "societe_scan_ht": 19.8,
+        "micro_reexp_ht": 19.8,
+        "societe_reexp_ht": 19.8,
+        "essentiel_ht": 14.9,
+        "from_label": "dès 14,90 € HT/mois",
+        "scan_included_note": "Réexpédition mensuelle incluse dès 14,90 € HT/mois · Scan quotidien + réexpédition à 19,80 € HT/mois",
+        "agrement_prefecture": true,
+        "adresses_paris": "Paris 1er, 8e, 12e, 17e",
+        "engagement": "3 mois minimum"
+      }
+    },
+    "sedomicilier": {
+      "id": "sedomicilier",
+      "name": "SeDomicilier",
+      "category": "domiciliation",
+      "tagline": "Paris 8e / 1er / 17e — Scan courrier inclus dès l'entrée",
+      "direct_url": "https://www.sedomicilier.fr/domiciliation-entreprise/paris",
+      "affiliate_url": "",
+      "is_affiliate": false,
+      "subid_param": "af",
+      "allowed_hosts": [
+        "sedomicilier.fr",
+        "www.sedomicilier.fr",
+        "tracking.sedomicilier.fr"
+      ],
+      "pricing": {
+        "micro_scan_ht": 16.0,
+        "societe_scan_ht": 16.0,
+        "micro_reexp_ht": 26.0,
+        "societe_reexp_ht": 26.0,
+        "essentiel_ht": 11.0,
+        "from_label": "dès 11 € à 16 € HT/mois",
+        "scan_included_note": "Scan courrier inclus (16 € HT/mois standard, dès 11 € HT/mois sur engagement 2–3 ans) · Réexpédition papier +10 € HT/mois",
+        "agrement_prefecture": true,
+        "adresses_paris": "Paris 1er, 8e Champs-Élysées, 17e",
+        "engagement": "Mensuel ou dégressif 1–3 ans"
+      }
+    },
+    "legalplace-domiciliation": {
+      "id": "legalplace-domiciliation",
+      "name": "LegalPlace Domiciliation",
+      "category": "domiciliation",
+      "tagline": "Paris 2e / 8e — Guichet unique création, transfert & siège",
+      "direct_url": "https://www.legalplace.fr/domiciliation-entreprise/",
+      "affiliate_url": "https://www.legalplace.fr/domiciliation-entreprise/?utm_source=affilae&utm_medium=partner&utm_campaign=Barom%C3%A8tre%20CFE&ae=1986",
+      "is_affiliate": true,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "legalplace.fr",
+        "www.legalplace.fr"
+      ],
+      "pricing": {
+        "micro_scan_ht": 17.0,
+        "societe_scan_ht": 24.0,
+        "micro_reexp_ht": 27.0,
+        "societe_reexp_ht": 34.0,
+        "essentiel_ht": 17.0,
+        "from_label": "17 € (micro) à 24 € HT/mois (société)",
+        "scan_included_note": "Scan quotidien inclus (17 € HT/mois micro/SCI en annuel, 24 € HT/mois société) · Réexpédition papier en option (+10 €)",
+        "agrement_prefecture": true,
+        "adresses_paris": "Paris 2e rue Vivienne, 8e rue François 1er",
+        "engagement": "3 mois ou annuel"
+      }
+    },
+    "kandbaz": {
+      "id": "kandbaz",
+      "name": "Kandbaz",
+      "category": "domiciliation",
+      "tagline": "Réseau 100+ adresses Paris & France + salles de réunion",
+      "direct_url": "https://www.kandbaz.com/domiciliation-entreprise/paris/",
+      "affiliate_url": "",
+      "is_affiliate": false,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "kandbaz.com",
+        "www.kandbaz.com"
+      ],
+      "pricing": {
+        "micro_scan_ht": 19.0,
+        "societe_scan_ht": 24.0,
+        "micro_reexp_ht": 34.0,
+        "societe_reexp_ht": 39.0,
+        "essentiel_ht": 19.0,
+        "from_label": "19 € (micro) à 24 € HT/mois (société)",
+        "scan_included_note": "Scan enveloppes inclus (19 € HT/mois micro, 24 € HT/mois société) · Réexpédition physique +15 € HT/mois · 100+ centres",
+        "agrement_prefecture": true,
+        "adresses_paris": "Paris 8e, 9e, 16e, 17e + 100+ villes",
+        "engagement": "3 mois minimum"
+      }
+    },
+    "legalplace": {
+      "id": "legalplace",
+      "name": "LegalPlace",
+      "category": "juridique",
+      "tagline": "Création SASU/EURL ou transfert de siège social en ligne",
+      "direct_url": "https://www.legalplace.fr/transfert-siege-social/",
+      "affiliate_url": "https://www.legalplace.fr/transfert-siege-social/?utm_source=affilae&utm_medium=partner&utm_campaign=Barom%C3%A8tre%20CFE&ae=1986",
+      "is_affiliate": true,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "legalplace.fr",
+        "www.legalplace.fr"
+      ],
+      "pricing": {
+        "from_label": "dès 99 € HT hors frais de greffe/JAL"
+      }
+    },
+    "legalstart": {
+      "id": "legalstart",
+      "name": "Legalstart",
+      "category": "juridique",
+      "tagline": "Formalités express transfert de siège & création de société",
+      "direct_url": "https://www.legalstart.fr/modification-entreprise/transfert-siege-social/",
+      "affiliate_url": "",
+      "is_affiliate": false,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "legalstart.fr",
+        "www.legalstart.fr"
+      ],
+      "pricing": {
+        "from_label": "dès 99 € HT hors frais de greffe/JAL"
+      }
+    },
+    "keobiz": {
+      "id": "keobiz",
+      "name": "Keobiz",
+      "category": "juridique",
+      "tagline": "Expert-comptable en ligne + création SASU/EURL accompagnée",
+      "direct_url": "https://www.keobiz.fr/",
+      "affiliate_url": "https://www.keobiz.fr/programme-affiliation-keobiz-2/?utm_campaign=affilie1027&utm_medium=lp&utm_source=affilie&ae=1027",
+      "is_affiliate": true,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "keobiz.fr",
+        "www.keobiz.fr"
+      ],
+      "pricing": {
+        "from_label": "compta dès 79 € HT/mois"
+      }
+    },
+    "qonto": {
+      "id": "qonto",
+      "name": "Qonto",
+      "category": "compte_pro",
+      "tagline": "Compte pro & dépôt de capital en ligne pour SASU/EURL et indépendants",
+      "direct_url": "https://qonto.com/fr",
+      "affiliate_url": "",
+      "is_affiliate": false,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "qonto.com",
+        "www.qonto.com",
+        "qonto.eu"
+      ],
+      "pricing": {
+        "from_label": "dès 9 € HT/mois"
+      }
+    },
+    "shine": {
+      "id": "shine",
+      "name": "Shine",
+      "category": "compte_pro",
+      "tagline": "Compte pro + copilote administratif & fiscal indépendants",
+      "direct_url": "https://www.shine.fr/",
+      "affiliate_url": "",
+      "is_affiliate": false,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "shine.fr",
+        "www.shine.fr"
+      ],
+      "pricing": {
+        "from_label": "dès 0 € à 9 € HT/mois"
+      }
+    },
+    "indy": {
+      "id": "indy",
+      "name": "Indy",
+      "category": "compte_pro",
+      "tagline": "Compte pro gratuit + comptabilité automatisée (EI, SASU, EURL)",
+      "direct_url": "https://www.indy.fr/",
+      "affiliate_url": "https://www.indy.fr/?ae=2400",
+      "is_affiliate": true,
+      "subid_param": "utm_campaign",
+      "allowed_hosts": [
+        "indy.fr",
+        "www.indy.fr"
+      ],
+      "pricing": {
+        "from_label": "compte pro 0 €/mois"
+      }
+    },
+    "abby": {
+      "id": "abby",
+      "name": "Abby",
+      "category": "compte_pro",
+      "tagline": "Facturation & déclarations URSSAF pour micro-entrepreneurs",
+      "direct_url": "https://www.abby.fr/",
+      "affiliate_url": "https://lb.affilae.com/r/?p=620239042458145515dfbb22&af=1265&lp=https%3A%2F%2Fabby.fr%2F%3Futm_campaign%3Daffiliation%26utm_medium%3Dpartner%26utm_source%3DBarom%25C3%25A8tre%2520CFE",
+      "is_affiliate": true,
+      "subid_param": "af",
+      "allowed_hosts": [
+        "abby.fr",
+        "www.abby.fr",
+        "lb.affilae.com",
+        "track.affilae.com",
+        "affilae.com"
+      ],
+      "pricing": {
+        "from_label": "dès 0 €/mois"
+      }
+    }
+  }
 }

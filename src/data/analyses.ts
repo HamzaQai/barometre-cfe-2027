@@ -390,6 +390,106 @@ export const ANALYSES: readonly EditorialArticle[] = [
     relatedDuelHref: "/comparatif/les-tricolores-vs-sedomicilier/",
     relatedDuelLabel: "Comparer les meilleures adresses Paris",
   },
+  {
+    slug: "cfe-sci-lmnp-location-meublee-bareme-exonerations-2026",
+    category: "Régimes spécifiques · REI 2025",
+    title: "CFE pour SCI et LMNP (location meublée) en 2026 : calcul, exonérations et impact d'une domiciliation Paris",
+    shortTitle: "CFE en SCI et LMNP : barème & cas",
+    description:
+      "Quand une SCI ou un loueur en meublé non professionnel (LMNP) paie-t-il la CFE minimum ? Seuils des 5 000 € de recettes, résidence principale et effet commune.",
+    publishedAt: "2026-12-17",
+    readingTimeMin: 5,
+    keyTakeaway: `En LMNP ou en SCI soumise à la CFE, la base minimum communale s'applique dès 5 001 € de recettes annuelles (hors exonérations BOFiP). Selon la commune de rattachement, la CFE en tranche 3 varie de 69 € à Paris jusqu'à ${nationalStats.top50LargeCitiesByCfeDesc[0]?.cfe_t3 ?? 923} € à Saint-Denis (${nationalStats.national.medianCfeT3} € en médiane nationale REI 2025).`,
+    sections: [
+      {
+        heading: "LMNP et location meublée : pourquoi la CFE surprend la majorité des bailleurs",
+        paragraphs: [
+          "La location meublée (classée ou non) constitue fiscalement une activité commerciale à caractère habituel au sens de l'article 1447 du CGI. Contrairement à la location nue patrimoniale d'un particulier, un LMNP est imposable à la CFE au lieu de situation du bien loué, sauf cas d'exonération prévus par la loi.",
+          "Bonne nouvelle toutefois : deux exonérations majeures protègent les petits bailleurs. D'une part, la cotisation minimum disparaît intégralement si vos recettes annuelles de période de référence (N-2) n'excèdent pas 5 000 € (CGI, art. 1647 D). D'autre part, la location occasionnelle ou d'une partie de votre résidence principale à prix raisonnable reste exonérée dans les conditions posées par l'article 1459 du CGI.",
+        ],
+      },
+      {
+        heading: "SCI immobilière : location nue, meublée et plafond des 100 000 €",
+        paragraphs: [
+          "Une SCI exerçant exclusivement une activité de location d'immeubles nus à usage d'habitation n'est en principe pas soumise à la CFE. En revanche, dès lors qu'une SCI loue en meublé ou donne en location des locaux professionnels/nus générant au moins 100 000 € de recettes brutes annuelles (article 1447 du CGI), la cotisation redevient due.",
+          "Dans le cas d'une SCI de gestion ou d'une holding immobilière domiciliée sans bail propre, la base minimum retenue est celle du siège social : l'écart REI 2025 entre une grande métropole dépassant 700 € et Paris (69 €) détermine directement l'intérêt d'une adresse parisienne agréée.",
+        ],
+        table: {
+          headers: ["Situation fiscale", "Seuil d'assujettissement", "CFE Tranche 1 (< 10 k€)", "CFE Tranche 3 (32,6–100 k€)"],
+          rows: [
+            ["LMNP recettes ≤ 5 000 € (N-2)", "Exonéré (art. 1647 D)", "0 €", "Hors tranche"],
+            ["LMNP recettes > 5 000 € à Paris", "Imposable lieu du bien", "69 €", "69 €"],
+            ["LMNP recettes > 5 000 € à Bordeaux", "Imposable lieu du bien", "124 € à 237 €*", "825 €"],
+            ["SCI holding / prestations imposables (Paris)", "Imposable siège social", "69 €", "69 €"],
+          ],
+        },
+      },
+      {
+        heading: "Attention : ne jamais transférer le siège d'un LMNP hors lieu du bien",
+        paragraphs: [
+          "*Rappel BOFiP décisif : pour une activité de location meublée directe en nom propre, le lieu d'imposition à la CFE est la commune où se situe le bien loué (et non votre domicile ou une boîte postale). Seule une société (SCI/SARL de famille/SAS) imposée sur son établissement principal ou siège de direction sans local matériel propre arbitre légalement sa CFE par sa domiciliation.",
+        ],
+      },
+    ],
+    relatedCommunes: [
+      { label: "Paris (69 €)", href: "/cfe/paris-75056/" },
+      { label: "Bordeaux (825 €)", href: "/cfe/bordeaux-33063/" },
+      { label: "Lyon (644 €)", href: "/cfe/lyon-69123/" },
+      { label: "Nice (762 €)", href: "/cfe/nice-06088/" },
+    ],
+    relatedDuelHref: "/comparatif/domiciliation-paris-vs-domicile/",
+    relatedDuelLabel: "Tester la domiciliation Paris vs domicile",
+  },
+  {
+    slug: "calendrier-paiement-cfe-2026-acompte-solde-degrevement-impots-gouv",
+    category: "Procédure & Échéances · DGFiP",
+    title: "Calendrier CFE 2026–2027 : avis en ligne, acompte du 15 juin, solde du 15 décembre et réclamation",
+    shortTitle: "Calendrier CFE : acompte, solde, recours",
+    description:
+      "Toutes les dates limites CFE sur impots.gouv.fr (déclaration 1447-C/M, acompte 15 juin si > 3 000 €, solde 15 décembre) et comment obtenir un dégrèvement.",
+    publishedAt: "2026-12-17",
+    readingTimeMin: 5,
+    keyTakeaway:
+      "Aucun avis CFE n'est envoyé par courrier papier : la mise en ligne intervient fin octobre ou début novembre dans l'espace professionnel impots.gouv.fr, avec paiement obligatoire du solde avant le 15 décembre (et acompte le 15 juin uniquement si la CFE N-1 dépassait 3 000 €).",
+    sections: [
+      {
+        heading: "Les 4 échéances annuelles à verrouiller pour éviter la majoration de 5 %",
+        paragraphs: [
+          "L'oubli de règlement CFE entraîne automatiquement une majoration de 5 % dès le lendemain de l'échéance (à laquelle s'ajoutent les intérêts de retard mensuels de 0,20 %). Parce que l'administration fiscale n'expédie plus d'avis papier aux entreprises, la surveillance de votre messagerie sécurisée impots.gouv.fr est indispensable.",
+        ],
+        table: {
+          headers: ["Échéance", "Formulaire / Action", "Qui est concerné ?", "Risque en cas d'oubli"],
+          rows: [
+            ["31 décembre (année création)", "Déclaration initiale 1447-C-SD", "Toute nouvelle entreprise / transfert", "Perte exonération N ou taxation d'office"],
+            ["Avant le 3 mai (N)", "Déclaration modificative 1447-M", "Changement surface / salarié / cessation", "Maintien base N-1 erronée"],
+            ["15 juin (N)", "Acompte de 50 %", "Uniquement si CFE N-1 ≥ 3 000 €", "Majoration 5 % + rejet télérèglement"],
+            ["15 décembre (N)", "Solde CFE (télérèglement)", "Toutes entreprises redevables (CA > 5 k€)", "Majoration 5 % + intérêts 0,20 %/mois"],
+          ],
+        },
+      },
+      {
+        heading: "Acompte du 15 juin vs mensualisation : comment lisser sa trésorerie",
+        paragraphs: [
+          "La grande majorité des indépendants, micro-entrepreneurs et SASU mono-établissement paient une CFE comprise entre 69 € et 950 € selon leur commune et ne sont donc PAS soumis à l'acompte de juin (réservé aux cotisations annuelles d'au moins 3 000 €).",
+          "Si vous êtes redevable d'une cotisation annuelle élevée dans une métropole taxée (ou possédez plusieurs locaux), le prélèvement mensuel sur impots.gouv.fr reste activable jusqu'au 30 juin pour l'année en cours (ou le 15 décembre pour N+1).",
+        ],
+      },
+      {
+        heading: "Erreur de tranche ou cessation d'activité : réclamation et dégrèvement",
+        paragraphs: [
+          "Deux motifs ouvrent droit à un dégrèvement rapide via la messagerie sécurisée impots.gouv.fr (rubrique « Je pose une autre question / J'ai un problème concernant la CFE ») : un classement dans une tranche de chiffre d'affaires excessive (ex. CA réel N-2 ≤ 5 000 € imposé par erreur, délai de réclamation jusqu'au 31 décembre N+1), ou une cessation d'activité en cours d'année ouvrant droit au prorata temporis des mois non exercés.",
+        ],
+      },
+    ],
+    relatedCommunes: [
+      { label: "Paris (69 €)", href: "/cfe/paris-75056/" },
+      { label: "Saint-Denis (923 €)", href: "/cfe/saint-denis-93066/" },
+      { label: "Marseille (683 €)", href: "/cfe/marseille-13055/" },
+      { label: "Toulouse (697 €)", href: "/cfe/toulouse-31555/" },
+    ],
+    relatedDuelHref: "/comparatif/sasu-vs-micro-entreprise-cfe/",
+    relatedDuelLabel: "Comparer SASU vs Micro-entreprise face à la CFE",
+  },
 ] as const;
 
 export function getAnalysisBySlug(slug: string): EditorialArticle | undefined {
