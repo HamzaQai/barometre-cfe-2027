@@ -21,6 +21,7 @@ export const GET: APIRoute = () => {
   const txt = `# ${SITE.fullName} — Documentation Complète (llms-full.txt)
 
 Site officiel : ${SITE.url}
+Kit Réduction & Dégrèvement CFE (PDF A4 · 19 € net, TVA art. 293 B du CGI) : ${SITE.url}/kit-reduction-cfe/
 Éditeur : ${SITE.publisher.legalName} (${SITE.publisher.status}), SIREN ${SITE.publisher.siren}, ${SITE.publisher.city}.
 Source fiscale : ${nationalStats.source} (SHA-256 CSV : ${nationalStats.csvSha256}).
 Couverture : ${nationalStats.totalCommunes} communes (${nationalStats.validCommunes} complètes, ${nationalStats.baseNonDiffuseeCount} bases non diffusées, ${nationalStats.aucunTauxCount} sans taux) sur ${nationalStats.totalDepartments} départements.
@@ -32,7 +33,7 @@ Couverture : ${nationalStats.totalCommunes} communes (${nationalStats.validCommu
 ## 2. Règles juridiques & fiscales exactes
 - Année 1 (création) : 0 € (Art. 1478 CGI).
 - Année 2 : réduction de 50 % sur la base minimum.
-- CA N-2 ≤ 5 000 € : exonération totale et permanente (Art. 1647 D CGI).
+- CA N-2 ≤ 5 000 € : exonération de cotisation minimum (Art. 1647 D CGI).
 - Société (SASU / EURL / SAS / SARL / SCI) sans local physique : siège social chez un domiciliataire agréé Préfecture de Paris = CFE légalement rattachée à Paris + adresse perso retirée de Pappers / Societe.com / Google + loyer HT déductible IS.
 - Micro-entreprise / EI sédentaire au domicile : doctrine BOFiP BOI-IF-CFE-20-20-40-10 rattache la CFE au lieu réel d'exercice. Masquage adresse gratuit possible sur https://statut-diffusion-siret.insee.fr/.
 

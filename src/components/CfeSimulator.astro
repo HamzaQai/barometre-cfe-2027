@@ -446,7 +446,7 @@ const parisPctWidth = Math.max(8, Math.round((initialParisCfe / barMax) * 100));
     </div>
 
     <!-- Honest BOFiP / Legal / INSEE Note -->
-    <div id="sim-legal-box" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-[11.5px] text-slate-700 leading-snug">
+    <div id="sim-legal-box" class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-700 leading-snug">
       <p id="sim-legal-text">{initialVerdict.legalNote}</p>
       <p id="sim-insee-tip" class="hidden mt-1 font-medium text-slate-900">
         Option 100 % gratuite (Micro/EI) : masquez votre adresse sur le répertoire Sirene via{" "}
@@ -458,6 +458,12 @@ const parisPctWidth = Math.max(8, Math.round((initialParisCfe / barMax) * 100));
         >
           statut-diffusion-siret.insee.fr
         </a>.
+      </p>
+      <p class="mt-1.5 border-t border-slate-200/80 pt-1.5 text-slate-700">
+        Contester une CFE ou préparer un transfert INPI :{" "}
+        <a href="/kit-reduction-cfe/" class="font-semibold text-emerald-800 underline hover:text-emerald-950">
+          3 modèles impots.gouv.fr + guide BOFiP (Kit PDF 19 €) →
+        </a>
       </p>
     </div>
 
