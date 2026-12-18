@@ -1,0 +1,10 @@
+{
+  "kit_reduction_cfe": {
+    "id": "kit_reduction_cfe",
+    "name": "Kit Réduction & Dégrèvement CFE (PDF A4)",
+    "price_eur": 19,
+    "vat_notice": "TVA non applicable, art. 293 B du CGI",
+    "stripe_payment_link": "",
+    "fallback_mailto": "mailto:contact@barometre-cfe.com?subject=Commande%20Kit%20R%C3%A9duction%20CFE%20(19%20%E2%82%AC)&body=Bonjour%20Hamza%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20Kit%20R%C3%A9duction%20%26%20D%C3%A9gr%C3%A8vement%20CFE%20(PDF%2C%2019%20%E2%82%AC%20net%20-%20TVA%20non%20applicable%2C%20art.%20293%20B%20du%20CGI).%0D%0A%0D%0ARaison%20sociale%20%2F%20SIREN%20%3A%20%0D%0ACommune%20actuelle%20%3A%20"
+  }
+}

@@ -11,6 +11,7 @@ export const GET: APIRoute = () => {
     { loc: `${SITE.url}/departements/`, priority: "0.9" },
     { loc: `${SITE.url}/comparatif/`, priority: "0.9" },
     { loc: `${SITE.url}/analyses/`, priority: "0.9" },
+    { loc: `${SITE.url}/kit-reduction-cfe/`, priority: "0.8" },
     { loc: `${SITE.url}/integrer/`, priority: "0.7" },
     { loc: `${SITE.url}/methodologie/`, priority: "0.7" },
     { loc: `${SITE.url}/mentions-legales/`, priority: "0.3" },

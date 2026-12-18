@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import products from "../../config/products.json";
+import { SITE } from "../config/site";
+
+const kit = products.kit_reduction_cfe;
+const hasStripe = typeof kit.stripe_payment_link === "string" && kit.stripe_payment_link.startsWith("https://buy.stripe.com/");
+const ctaHref = hasStripe ? kit.stripe_payment_link : kit.fallback_mailto;
+const ctaLabel = hasStripe
+  ? `Télécharger le Kit CFE (${kit.price_eur} € net) →`
+  : `Recevoir le lien Stripe & le PDF (${kit.price_eur} € net) →`;
+
+const modules = [
+  {
+    num: "01",
+    title: "Doctrine BOFiP : Société (SASU/EURL/SCI) vs Micro-entreprise",
+    desc: "Les critères exacts de l'article 1473 du CGI et du BOI-IF-CFE-20-20-40-10 pour savoir si une domiciliation à Paris (69 €/an en T3) résiste à un contrôle fiscal.",
+  },
+  {
+    num: "02",
+    title: "Checklist transfert de siège avant le 1er janvier",
+    desc: "Toutes les étapes INPI Guichet Unique, agrément préfectoral, JAL et déclaration modificative 1447-M (ou déclaration initiale 1447-C en cas de nouvel établissement) avant l'année fiscale suivante.",
+  },
+  {
+    num: "03",
+    title: "Modèle A — Réclamation cotisation minimum (CA <= 5 000 €) ou Création",
+    desc: "Courrier prêt à coller dans la messagerie sécurisée impots.gouv.fr (exonération de cotisation minimum art. 1647 D I & année de création art. 1478 II du CGI) avec sursis de paiement (art. L 277 LPF).",
+  },
+  {
+    num: "04",
+    title: "Modèle B & C — Plafonnement Valeur Ajoutée (1327-CET) & erreur de tranche",
+    desc: "Deux modèles complets pour demander le plafonnement en fonction de la valeur ajoutée (art. 1647 B sexies) ou contester une tranche CA N-2 / cessation.",
+  },
+  {
+    num: "05",
+    title: "Procédure gratuite de masquage d'adresse INSEE",
+    desc: "Marche à suivre exacte sur statut-diffusion-siret.insee.fr pour retirer votre adresse personnelle des annuaires publics sans coût inutile.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: kit.name,
+  description: "Guide PDF A4 opérationnel CFE & Domiciliation : arbitrage BOFiP Paris 69 €, checklist transfert de siège INPI et 3 modèles de réclamation DGFiP prêts à envoyer.",
+  brand: { "@type": "Brand", name: SITE.name },
+  offers: {
+    "@type": "Offer",
+    price: String(kit.price_eur),
+    priceCurrency: "EUR",
+    availability: "https://schema.org/InStock",
+    url: `${SITE.url}/kit-reduction-cfe/`,
+  },
+};
+---
+
+<BaseLayout
+  title="Kit Réduction & Dégrèvement CFE (PDF) : Modèles DGFiP & Arbitrage Paris | Baromètre CFE"
+  description="Dossier PDF pratique (19 € net, TVA art. 293 B) : doctrine BOFiP Micro vs Société, checklist transfert INPI et 3 modèles de réclamation CFE impots.gouv.fr prêts à envoyer."
+  canonicalPath="/kit-reduction-cfe/"
+  jsonLd={jsonLd}
+>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <section class="surface-card p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+            Dossier pratique PDF A4 · Base DGFiP REI 2025 &amp; BOFiP
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+            Kit Réduction &amp; Dégrèvement CFE : checklist BOFiP et 3 réclamations DGFiP prêtes à coller
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Évitez de transférer votre siège sans base légale — et contestez proprement une CFE surévaluée (exonération de cotisation minimum pour CA &lt;= 5 000 €, 1re année, plafonnement valeur ajoutée 1327-CET ou erreur de tranche N-2) directement depuis votre espace impots.gouv.fr.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
+          <div class="flex items-baseline justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">PDF A4 · Paiement unique</div>
+              <div class="text-2xl font-bold tabular-nums text-slate-950 mt-0.5">{kit.price_eur} € net</div>
+            </div>
+            <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              Prêt à l'envoi
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            {kit.vat_notice}. Facture avec SIREN émise par IntelliaCore (Hamza Qaissi).
+          </p>
+          <a
+            href={ctaHref}
+            target={hasStripe ? "_blank" : undefined}
+            rel={hasStripe ? "noopener noreferrer" : undefined}
+            class="inline-flex items-center justify-center w-full min-h-[44px] px-4 rounded-xl bg-slate-950 hover:bg-emerald-800 text-sm font-semibold text-white transition-colors"
+          >
+            {ctaLabel}
+          </a>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            {hasStripe
+              ? "Paiement Stripe sécurisé · Téléchargement immédiat après règlement."
+              : "Envoi du lien de paiement Stripe + PDF + facture sous 24 h ouvrées."}
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-slate-950">Ce que contient le dossier PDF</h2>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Basé sur le fichier officiel REI 2025, les articles 1473, 1478, 1647 B sexies et 1647 D du CGI.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {modules.map((m) => (
+          <article class="surface-card p-5 space-y-1.5">
+            <div class="text-xs font-bold text-emerald-800 tabular-nums">MODULE {m.num}</div>
+            <h3 class="text-sm font-bold text-slate-950">{m.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">{m.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="surface-card p-5 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs sm:text-sm text-slate-600">
+        <strong class="text-slate-950">Indépendance totale :</strong> les calculs des 34 905 communes et le comparatif des domiciliataires restent 100 % gratuits.
+      </p>
+      <a
+        href="/"
+        class="inline-flex items-center justify-center min-h-[40px] px-3.5 rounded-lg border border-slate-300 bg-white hover:border-slate-950 text-xs font-semibold text-slate-900 transition-colors"
+      >
+        Revenir au simulateur CFE →
+      </a>
+    </section>
+  </main>
+</BaseLayout>
