@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CfeSimulator from "../../components/CfeSimulator.astro";
+import EcosystemCrossSell from "../../components/EcosystemCrossSell.astro";
 import topCommunes from "../../data/top-communes.json";
 import departements from "../../data/departements.json";
 import {
@@ -283,5 +284,7 @@ const jsonLd = {
         }
       </div>
     </section>
+
+    <EcosystemCrossSell />
   </main>
 </BaseLayout>

@@ -1,0 +1,63 @@
+---
+const riskSonnarUrl =
+  "https://www.risksonnar.com/?utm_source=barometre-cfe&utm_medium=ecosystem&utm_campaign=go1_cross_sell";
+const intelliaCoreUrl =
+  "https://intelliacore.fr/?utm_source=barometre-cfe&utm_medium=ecosystem&utm_campaign=go1_cross_sell";
+---
+
+<section class="surface-card p-6 space-y-4" aria-labelledby="cfe-ecosystem-title">
+  <div class="space-y-1">
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+      Sécurité dirigeants &amp; domiciliataires · Même éditeur (IntelliaCore)
+    </p>
+    <h2 id="cfe-ecosystem-title" class="text-lg sm:text-xl font-bold tracking-tight text-slate-950">
+      Contrôlez vos partenaires B2B et vos virements fournisseurs
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <article class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-4">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-950">RiskSonnar — Screening SIREN &amp; portefeuille</h3>
+          <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            KYB &amp; BODACC
+          </span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Contrôlez en 30 s l'immatriculation, les dirigeants et les procédures collectives d'une entreprise — ou auditez tout un portefeuille domicilié en un import CSV.
+        </p>
+      </div>
+      <a
+        href={riskSonnarUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center min-h-[42px] px-3.5 rounded-lg border border-slate-300 bg-white hover:border-slate-950 text-xs font-semibold text-slate-900 transition-colors sm:self-start"
+      >
+        Tester RiskSonnar gratuitement →
+      </a>
+    </article>
+
+    <article class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-4">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-950">IntelliaCore — Validation IBAN &amp; anti-fraude</h3>
+          <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            Trésorerie &amp; SEPA VoP
+          </span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Vérifiez la cohérence IBAN × société avant tout virement ou changement de RIB fournisseur et sécurisez vos contrôles comptables sans abonnement lourd.
+        </p>
+      </div>
+      <a
+        href={intelliaCoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center min-h-[42px] px-3.5 rounded-lg border border-slate-300 bg-white hover:border-slate-950 text-xs font-semibold text-slate-900 transition-colors sm:self-start"
+      >
+        Vérifier un IBAN gratuitement →
+      </a>
+    </article>
+  </div>
+</section>
